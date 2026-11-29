@@ -2,48 +2,6 @@
   "maxTotal": 32,
   "days": [
     {
-      "date": "2025-11-23",
-      "github": 0,
-      "codolio": 8,
-      "total": 8
-    },
-    {
-      "date": "2025-11-24",
-      "github": 0,
-      "codolio": 2,
-      "total": 2
-    },
-    {
-      "date": "2025-11-25",
-      "github": 0,
-      "codolio": 3,
-      "total": 3
-    },
-    {
-      "date": "2025-11-26",
-      "github": 0,
-      "codolio": 1,
-      "total": 1
-    },
-    {
-      "date": "2025-11-27",
-      "github": 0,
-      "codolio": 3,
-      "total": 3
-    },
-    {
-      "date": "2025-11-28",
-      "github": 0,
-      "codolio": 2,
-      "total": 2
-    },
-    {
-      "date": "2025-11-29",
-      "github": 0,
-      "codolio": 2,
-      "total": 2
-    },
-    {
       "date": "2025-11-30",
       "github": 0,
       "codolio": 9,
@@ -2226,6 +2184,12 @@
       "github": 0,
       "codolio": 1,
       "total": 1
+    },
+    {
+      "date": "2026-11-29",
+      "github": 0,
+      "codolio": 0,
+      "total": 0
     }
   ]
 }
