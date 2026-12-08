@@ -103,7 +103,7 @@ function handleChipLeave(event) {
             @click="activeView = 'grid'"
             class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer"
             :class="activeView === 'grid' 
-              ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm' 
+              ? 'accent-action bg-gradient-to-r text-white shadow-sm'
               : 'text-slate-400 hover:text-white'"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -117,7 +117,7 @@ function handleChipLeave(event) {
             @click="activeView = 'blueprint'"
             class="blueprint-tab-btn flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer"
             :class="activeView === 'blueprint' 
-              ? 'bg-gradient-to-r from-purple-500 to-cyan-500 text-white shadow-sm' 
+              ? 'accent-action bg-gradient-to-r text-white shadow-sm'
               : 'text-slate-400 hover:text-white'"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

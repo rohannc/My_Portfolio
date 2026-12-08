@@ -114,10 +114,10 @@ onUnmounted(() => {
 
 <template>
   <header
-    class="fixed top-0 left-0 right-0 z-50 border-b transition-[padding,background-color,border-color,box-shadow,backdrop-filter] duration-300"
+    class="site-navbar fixed top-0 left-0 right-0 z-50 border-b transition-[padding,border-color,box-shadow] duration-300"
     :class="[
       isScrolled
-        ? 'bg-slate-950/80 backdrop-blur-md border-white/5 pt-4 pb-3 sm:pt-5 sm:pb-4 shadow-lg shadow-black/20'
+        ? 'is-scrolled border-white/5 pt-4 pb-3 sm:pt-5 sm:pb-4'
         : 'bg-transparent border-transparent pt-6 pb-4 sm:pt-7 sm:pb-5'
     ]"
   >
@@ -161,7 +161,7 @@ onUnmounted(() => {
           class="px-3.5 py-1.5 text-xs font-medium rounded-full transition-all duration-200 cursor-pointer"
           :class="[
             activeSection === item.url.replace('#', '')
-              ? 'bg-gradient-to-r from-indigo-500 to-cyan-500 text-white shadow-sm shadow-indigo-500/25'
+              ? 'accent-action text-white shadow-sm shadow-indigo-500/25'
               : 'text-slate-300 hover:text-white hover:bg-white/5'
           ]"
         >
@@ -232,6 +232,7 @@ onUnmounted(() => {
         type="button"
         class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white bg-slate-900/50 border border-white/5 focus:outline-none cursor-pointer"
         aria-label="Toggle navigation menu"
+        :aria-expanded="isMenuOpen"
       >
         <svg v-if="!isMenuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />

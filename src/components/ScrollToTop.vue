@@ -1,14 +1,13 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
+import { computed, ref, onMounted, onUnmounted } from 'vue';
 
-const isVisible = ref(false);
+const pastThreshold = ref(false);
+const footerButtonVisible = ref(false);
+const isVisible = computed(() => pastThreshold.value && !footerButtonVisible.value);
+let footerObserver;
 
 const handleScroll = () => {
-  const scrollPastThreshold = window.scrollY > 400;
-  const footer = document.querySelector('footer');
-  // Check if the top of the footer has scrolled into view
-  const footerInView = footer ? footer.getBoundingClientRect().top < window.innerHeight : false;
-  isVisible.value = scrollPastThreshold && !footerInView;
+  pastThreshold.value = window.scrollY > 400;
 };
 
 const scrollToTop = () => {
@@ -20,13 +19,20 @@ const scrollToTop = () => {
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true });
-  window.addEventListener('resize', handleScroll, { passive: true });
   handleScroll();
+
+  const footerButton = document.getElementById('footer-back-to-top');
+  if (footerButton) {
+    footerObserver = new IntersectionObserver(([entry]) => {
+      footerButtonVisible.value = entry.intersectionRatio >= 1;
+    }, { threshold: 1 });
+    footerObserver.observe(footerButton);
+  }
 });
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
-  window.removeEventListener('resize', handleScroll);
+  footerObserver?.disconnect();
 });
 </script>
 
@@ -43,7 +49,7 @@ onUnmounted(() => {
       v-if="isVisible"
       @click="scrollToTop"
       type="button"
-      class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full glass-card bg-slate-900/80 hover:bg-slate-800 text-cyan-300 hover:text-white border border-white/10 hover:border-cyan-500/40 shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 group cursor-pointer"
+      class="floating-back-to-top fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full glass-card bg-slate-900/80 hover:bg-slate-800 text-cyan-300 hover:text-white border border-white/10 hover:border-cyan-500/40 shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 group cursor-pointer"
       data-tooltip="Scroll to Top"
       data-tooltip-pos="left"
       aria-label="Scroll to Top"

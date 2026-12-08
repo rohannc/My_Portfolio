@@ -27,7 +27,7 @@ h1, h2, h3, h4, .font-heading {
 /* High-impact Visa Brand Highlight: Signature Visa Blue */
 .visa-highlight {
   font-weight: 700;
-  color: #3b82f6;
+  color: #60a5fa;
   letter-spacing: 0.02em;
   text-shadow: 0 0 12px rgba(59, 130, 246, 0.45);
   display: inline-block;
@@ -74,6 +74,50 @@ body {
   overflow-x: hidden;
 }
 
+:root {
+  color-scheme: dark;
+  --ui-focus-color: #67e8f9;
+  --activity-chart-accent: #22d3ee;
+  --navbar-surface: rgb(2 6 23 / 88%);
+  --navbar-shadow: 0 10px 25px rgb(0 0 0 / 20%);
+}
+
+:root:has(.light-mode) {
+  color-scheme: light;
+}
+
+.site-navbar::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  transition: background-color 300ms, backdrop-filter 300ms;
+}
+
+.site-navbar.is-scrolled {
+  box-shadow: var(--navbar-shadow);
+}
+
+.site-navbar.is-scrolled::before {
+  background-color: var(--navbar-surface);
+  backdrop-filter: blur(12px);
+}
+
+.site-navbar .accent-action {
+  filter: hue-rotate(var(--theme-hue, 0deg));
+}
+
+:where(a, button, select, input, textarea, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--ui-focus-color);
+  outline-offset: 3px;
+}
+
+body:not(.light-mode) .text-slate-500,
+body:not(.light-mode) .placeholder-slate-500::placeholder {
+  color: #94a3b8;
+}
+
 /* Subtle background glowing mesh */
 .bg-mesh {
   background-image: 
@@ -108,6 +152,14 @@ body {
   background: #334155;
 }
 
+:root:has(.light-mode) ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+:root:has(.light-mode) ::-webkit-scrollbar-thumb {
+  background: #7486a0;
+}
+
 /* Glass card utility */
 .glass-card {
   background: rgba(15, 23, 42, 0.65);
@@ -128,9 +180,15 @@ body {
 
 /* Light Mode Overrides */
 .light-mode {
-  --color-slate-950: #ffffff;
-  --color-slate-900: #f8fafc;
-  --color-slate-800: #f1f5f9;
+  --light-page: #f2f4fa;
+  --light-sky: #e5f2fa;
+  --light-mint: #e7f4ed;
+  --light-lavender: #eee8f8;
+  --light-periwinkle: #e8ecfa;
+  --light-rose: #f8e9f0;
+  --color-slate-950: #f9faff;
+  --color-slate-900: #f5f7fc;
+  --color-slate-800: #edf1f8;
   --color-slate-700: #cbd5e1;
   --color-slate-600: #64748b;
   --color-slate-500: #475569;
@@ -141,9 +199,46 @@ body {
   --color-slate-50: #000000;
   
   --color-white: #0f172a; /* Deep slate-900 for headings on light background */
+  --ui-focus-color: #0369a1;
+  --activity-chart-accent: #0369a1;
+  --navbar-surface: rgb(241 244 254 / 94%);
+  --navbar-shadow: 0 8px 24px rgb(48 59 94 / 14%);
+  --badge-thumb: #637ba0;
+  --badge-track: #e4e9f6;
   
-  background-color: #f8fafc !important;
+  background-color: var(--light-page) !important;
   color: #0f172a !important;
+}
+
+.light-mode .portfolio-shell {
+  background-color: var(--light-page);
+}
+
+/* Tint each section and its cards with the same pastel family. */
+.light-mode :is(#about, .activity-band) { --section-tint: var(--light-sky); }
+.light-mode :is(#experience, #contact) { --section-tint: var(--light-mint); }
+.light-mode #skills { --section-tint: var(--light-lavender); }
+.light-mode :is(#projects, #education) { --section-tint: var(--light-periwinkle); }
+.light-mode #achievements { --section-tint: var(--light-rose); }
+
+.light-mode :is(#about, .activity-band, #experience, #skills, #projects, #achievements, #education, #contact) {
+  background: linear-gradient(125deg, var(--section-tint), color-mix(in srgb, var(--section-tint) 40%, var(--light-page))) !important;
+}
+
+.light-mode #about {
+  background:
+    linear-gradient(to right, rgb(15 23 42 / 3%) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(to bottom, rgb(15 23 42 / 3%) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(125deg, var(--light-sky), var(--light-lavender)) !important;
+}
+
+.light-mode footer {
+  background-color: var(--light-periwinkle);
+}
+
+.light-mode .floating-back-to-top.glass-card {
+  background: #e3eafb !important;
+  border-color: #a6b9e0 !important;
 }
 
 /* Base text contrast on light background */
@@ -177,11 +272,14 @@ body {
   color: #475569 !important;
 }
 
-.light-mode .text-slate-500 {
-  color: #64748b !important;
+.light-mode .text-slate-500,
+.light-mode .placeholder-slate-500::placeholder {
+  color: #475569 !important;
 }
 
 /* High-contrast brand & accent colors for light backgrounds */
+.light-mode .text-cyan-50,
+.light-mode .text-cyan-100,
 .light-mode .text-cyan-200,
 .light-mode .text-cyan-300,
 .light-mode .text-cyan-400 {
@@ -192,6 +290,11 @@ body {
 .light-mode .text-blue-300,
 .light-mode .text-blue-400 {
   color: #1d4ed8 !important; /* blue-700 */
+}
+
+.light-mode .visa-highlight {
+  color: #1d4ed8;
+  text-shadow: none;
 }
 
 .light-mode .text-indigo-200,
@@ -208,37 +311,139 @@ body {
 
 .light-mode .text-emerald-300,
 .light-mode .text-emerald-400 {
-  color: #047857 !important; /* emerald-700 */
+  color: #065f46 !important;
 }
 
+.light-mode .text-amber-100,
+.light-mode .text-amber-200,
 .light-mode .text-amber-300,
 .light-mode .text-amber-400 {
-  color: #b45309 !important; /* amber-700 */
+  color: #92400e !important;
 }
 
-/* Reverse contrast rule: Dark elements & badges must retain light text */
-.light-mode .bg-slate-900,
-.light-mode .bg-slate-950,
-.light-mode .bg-indigo-600,
-.light-mode .bg-blue-600,
-.light-mode .bg-slate-800 button,
-.light-mode .bg-slate-900 button,
-.light-mode button.bg-indigo-600,
-.light-mode button.bg-blue-600,
-.light-mode button.bg-slate-900,
-.light-mode .tooltip,
-.light-mode [class*="bg-indigo-600"] {
-  color: #ffffff !important;
+.light-mode .text-rose-200,
+.light-mode .text-rose-300,
+.light-mode .text-rose-400 {
+  color: #9f1239 !important;
 }
 
-.light-mode button.bg-indigo-600 *,
-.light-mode button.bg-blue-600 * {
-  color: #ffffff !important;
+.light-mode .text-orange-300 {
+  color: #9a3412 !important;
+}
+
+.light-mode .text-teal-300 {
+  color: #115e59 !important;
+}
+
+/* Shared filled actions retain readable white text in both themes. */
+.accent-action,
+.light-mode .accent-action.text-white {
+  color: #fff !important;
+  background-color: #4338ca;
+  background-image: linear-gradient(110deg, #4338ca, #0e667d);
+}
+
+.accent-action:hover,
+.light-mode .accent-action.text-white:hover {
+  background-image: linear-gradient(110deg, #3730a3, #155e75);
+}
+
+.accent-action svg,
+.light-mode .accent-action svg {
+  color: inherit !important;
+}
+
+:is(a, button).bg-indigo-600.text-white,
+.light-mode :is(a, button).bg-indigo-600.text-white {
+  background-color: #4338ca;
+  color: #fff !important;
+}
+
+:is(a, button).bg-indigo-600.text-white:hover,
+.light-mode :is(a, button).bg-indigo-600.text-white:hover {
+  background-color: #3730a3;
+}
+
+.light-mode .hero-name {
+  background-image: linear-gradient(90deg, #036987, #4338ca, #7e22a0);
+}
+
+.light-mode .hero-stat-value {
+  color: #075985;
+  background-image: none;
+}
+
+.light-mode .competitive-header {
+  background: linear-gradient(125deg, #e0f2fe, #fff 55%, #eef2ff);
+  border-color: #bfd8e8;
+}
+
+.light-mode .competitive-tabs {
+  background: #f8fafc;
+}
+
+.light-mode .theme-selection {
+  background-color: #e0f2fe;
+  border-color: #7daac0;
+  color: #075985 !important;
+}
+
+.light-mode .platform-mark img {
+  filter: none !important;
+}
+
+.light-mode .platform-mark {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+.light-mode .competitive-profile-link {
+  background-color: #fef3c7;
+  border-color: #c47722;
+  color: #78350f !important;
+}
+
+.light-mode .competitive-profile-link:hover {
+  background-color: #fde68a;
+  color: #451a03 !important;
+}
+
+.light-mode .theme-select {
+  background-color: #fff;
+  border-color: #64748b;
+  color: #1e293b !important;
+}
+
+.light-mode .theme-select:hover,
+.light-mode .theme-select[aria-expanded="true"] {
+  border-color: #0369a1;
+}
+
+.light-mode .theme-select-chevron {
+  border-color: #0369a1;
+}
+
+.light-mode .theme-select-menu {
+  border-color: #9fb8c9;
+  box-shadow: 0 12px 24px rgb(15 23 42 / 22%);
+}
+
+.light-mode .heatmap-svg {
+  --heatmap-empty: #e2e8f0;
+  --heatmap-missing: #64748b;
+  --heatmap-low: #b5deea;
+  --heatmap-medium: #58a7bd;
+  --heatmap-high: #207894;
+  --heatmap-peak: #154660;
+}
+
+.light-mode .contrast-focus:focus-visible {
+  outline-color: var(--ui-focus-color);
 }
 
 /* Card & Surface contrast */
 .light-mode .glass-card {
-  background: rgba(255, 255, 255, 0.9) !important;
+  background: color-mix(in srgb, var(--section-tint, var(--light-periwinkle)) 26%, #fff) !important;
   border-color: rgba(148, 163, 184, 0.35) !important;
   box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
 }
@@ -327,24 +532,6 @@ body {
   background-image: 
     linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
-}
-
-/* 4. DSA Skill Radar Light Mode Overrides */
-/* Radar Switcher Tab Button */
-.light-mode .dsa-radar-tab-btn:not(.bg-gradient-to-r) {
-  color: #475569 !important;
-}
-
-.light-mode .dsa-radar-tab-btn:not(.bg-gradient-to-r):hover {
-  color: #0f172a !important;
-}
-
-.light-mode .dsa-radar-tab-btn.bg-gradient-to-r,
-.light-mode .dsa-radar-tab-btn.bg-gradient-to-r .dsa-radar-tab-text,
-.light-mode .dsa-radar-tab-btn.bg-gradient-to-r span,
-.light-mode .dsa-radar-tab-btn.bg-gradient-to-r svg {
-  color: #ffffff !important;
-  fill: none;
 }
 
 /* Radar Container & Inspector Panels */
@@ -554,8 +741,10 @@ body {
    Modern Executive Custom Tooltips
    Replaces browser-native title popups with sleek, instantaneous styled badges
    ========================================================================== */
-[data-tooltip] {
-  position: relative;
+@layer components {
+  [data-tooltip] {
+    position: relative;
+  }
 }
 
 [data-tooltip]::before,
@@ -579,8 +768,8 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
   color: #f1f5f9;
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.02em;
   white-space: nowrap;

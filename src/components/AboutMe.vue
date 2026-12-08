@@ -35,7 +35,7 @@ const openCodolio = () => {
 
           <!-- Headline -->
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-3">
-            Hi, I'm <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400">Rohan Chakraborty</span>
+            Hi, I'm <span class="hero-name text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400">Rohan Chakraborty</span>
           </h1>
 
           <p class="text-base sm:text-lg font-medium text-slate-200 mb-4">
@@ -59,7 +59,7 @@ const openCodolio = () => {
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
             <a
               href="#projects"
-              class="inline-flex items-center justify-center w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm text-white bg-gradient-to-r from-indigo-500 to-cyan-500 hover:from-indigo-600 hover:to-cyan-600 transition-all duration-200 shadow-md shadow-indigo-500/25 active:scale-[0.98]"
+              class="inline-flex items-center justify-center w-full sm:w-auto px-5 py-3 sm:py-2.5 rounded-xl font-semibold text-xs sm:text-sm accent-action text-white transition-all duration-200 shadow-md shadow-indigo-500/25 active:scale-[0.98]"
             >
               Explore Featured Project
             </a>
@@ -192,7 +192,7 @@ const openCodolio = () => {
         >
           <span
             class="font-space text-2xl sm:text-3xl font-bold tracking-tight block"
-            :class="stat.value === 'Visa' ? 'visa-highlight' : 'text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-indigo-200 to-white'"
+            :class="stat.value === 'Visa' ? 'visa-highlight' : 'hero-stat-value text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-indigo-200 to-white'"
           >
             {{ stat.value }}
           </span>

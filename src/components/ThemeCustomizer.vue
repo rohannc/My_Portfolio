@@ -3,11 +3,9 @@ import { ref, onMounted, onUnmounted } from 'vue';
 
 // Calculate hue rotation relative to base Cyan (Hue ~190°)
 const themes = [
-  { name: 'Cyan ( Default )', hue: 0, color: '#06b6d4' },
+  { name: 'Cyan (Default)', hue: 0, color: '#06b6d4' },
   { name: 'Emerald', hue: -30, color: '#10b981' },
-  { name: 'Blue', hue: 27, color: '#3b82f6' },
   { name: 'Fuchsia', hue: 102, color: '#d946ef' },
-  { name: 'Amber', hue: -152, color: '#f59e0b' },
 ];
 
 const currentHue = ref(0);
@@ -64,10 +62,8 @@ onMounted(() => {
 
   // Restore persisted preferences if present
   try {
-    const savedHue = localStorage.getItem('portfolio_theme_hue');
-    if (savedHue !== null) {
-      currentHue.value = parseInt(savedHue, 10) || 0;
-    }
+    const savedHue = Number(localStorage.getItem('portfolio_theme_hue'));
+    currentHue.value = themes.find(theme => theme.hue === savedHue)?.hue ?? themes[0].hue;
     const savedMode = localStorage.getItem('portfolio_theme_mode');
     if (savedMode !== null) {
       isLightMode.value = savedMode === 'light';
@@ -139,6 +135,7 @@ onUnmounted(() => {
         :data-tooltip="theme.name"
         data-tooltip-pos="left"
         :aria-label="`Set theme color to ${theme.name}`"
+        :aria-pressed="currentHue === theme.hue"
       >
         <svg v-if="currentHue === theme.hue" class="w-5 h-5 text-white drop-shadow-md" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />

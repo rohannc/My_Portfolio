@@ -108,7 +108,7 @@ function profileLink(platform) {
             </h3>
             <p class="text-sm text-slate-400">
               GitHub contributions and coding submissions over the past year.
-              <span class="text-cyan-400">Brighter cells show more activity.</span>
+              <span class="text-cyan-400">Stronger color indicates more activity.</span>
             </p>
           </div>
           <div class="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 w-full sm:w-fit">
@@ -124,26 +124,26 @@ function profileLink(platform) {
         </div>
 
         <section aria-labelledby="competitive-profiles" class="border-t border-white/10 pt-6 sm:pt-8">
-          <div class="overflow-hidden rounded-2xl border border-cyan-300/15 bg-gradient-to-br from-cyan-950/55 via-slate-950/75 to-indigo-950/60">
+          <div class="competitive-header overflow-hidden rounded-2xl border border-cyan-300/15 bg-gradient-to-br from-cyan-950/55 via-slate-950/75 to-indigo-950/60">
             <div class="grid items-center gap-4 px-4 py-5 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:gap-6">
               <h3 id="competitive-profiles" class="scroll-mt-24 text-xl font-semibold tracking-tight text-white sm:text-2xl">Competitive Profiles</h3>
               <dl class="grid grid-cols-2 gap-2 text-center sm:gap-3">
                 <div class="min-w-0 rounded-xl border border-cyan-200/15 bg-slate-950/45 px-3 py-3 sm:px-4">
-                  <dt class="text-xs font-medium text-cyan-100/75">Problems solved</dt>
+                  <dt class="text-xs font-medium text-slate-300">Problems solved</dt>
                   <dd class="font-heading mt-1 text-2xl font-semibold tabular-nums text-cyan-200 sm:text-4xl">{{ metric(codolioStats.totalSolved) }}</dd>
                 </div>
                 <div v-if="codolioStats.globalRank" class="min-w-0 rounded-xl border border-indigo-200/15 bg-slate-950/45 px-3 py-3 sm:px-4">
-                  <dt class="text-xs font-medium text-indigo-100/75">Codolio rank</dt>
-                  <dd class="font-heading mt-1 text-2xl font-semibold tabular-nums text-indigo-200 sm:text-4xl"><span class="mr-0.5 text-lg text-indigo-300/80 sm:text-2xl">#</span>{{ metric(codolioStats.globalRank) }}</dd>
+                  <dt class="text-xs font-medium text-slate-300">Codolio rank</dt>
+                  <dd class="font-heading mt-1 text-2xl font-semibold tabular-nums text-indigo-200 sm:text-4xl"><span class="mr-0.5 text-lg text-indigo-300 sm:text-2xl">#</span>{{ metric(codolioStats.globalRank) }}</dd>
                 </div>
               </dl>
             </div>
-            <div class="grid grid-cols-3 gap-1 border-t border-white/10 bg-slate-950/45 p-1.5 sm:flex sm:px-3" role="group" aria-label="Competitive profile views">
+            <div class="competitive-tabs grid grid-cols-3 gap-1 border-t border-white/10 bg-slate-950/45 p-1.5 sm:flex sm:px-3" role="group" aria-label="Competitive profile views">
               <button
                 v-for="view in profileViews" :key="view.id" type="button"
                 :aria-pressed="activeStatsView === view.id"
-                class="min-h-11 rounded-lg border px-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:px-4 sm:text-sm"
-                :class="activeStatsView === view.id ? 'border-cyan-300/30 bg-cyan-300/15 text-cyan-100' : 'border-transparent text-slate-300 hover:bg-white/10 hover:text-white'"
+                class="contrast-focus min-h-11 rounded-lg border px-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:px-4 sm:text-sm"
+                :class="activeStatsView === view.id ? 'theme-selection border-cyan-300/30 bg-cyan-300/15 text-cyan-100' : 'border-transparent text-slate-300 hover:bg-white/10 hover:text-white'"
                 @click="activeStatsView = view.id"
               >{{ view.label }}</button>
             </div>
@@ -154,7 +154,7 @@ function profileLink(platform) {
               :class="[index < 3 ? 'lg:col-span-4' : 'lg:col-span-3', profiles.length % 2 && index === 0 ? 'sm:col-span-2' : '']"
               class="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-slate-950/55 p-4 text-center">
               <div class="grid justify-items-center gap-2">
-                <div class="flex size-10 shrink-0 items-center justify-center rounded-xl border p-2"
+                <div class="platform-mark flex size-10 shrink-0 items-center justify-center rounded-xl border p-2"
                   :style="{ backgroundColor: platform.meta.bg, borderColor: platform.meta.border }">
                   <img :src="platform.meta.icon" alt="" class="size-full object-contain invert opacity-90"
                     @error="event => event.target.hidden = true">
@@ -196,7 +196,7 @@ function profileLink(platform) {
               <div class="mt-auto pt-4">
                 <a :href="profileLink(platform)" target="_blank" rel="noopener noreferrer"
                   :aria-label="'View ' + platform.meta.title + ' profile'"
-                  class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-amber-300/55 bg-amber-300/15 px-3.5 text-xs font-semibold text-amber-100 transition-colors hover:border-amber-200 hover:bg-amber-300 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">
+                  class="competitive-profile-link contrast-focus inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-amber-300/55 bg-amber-300/15 px-3.5 text-xs font-semibold text-amber-100 transition-colors hover:border-amber-200 hover:bg-amber-300 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">
                   View profile <span aria-hidden="true">↗</span>
                 </a>
               </div>

@@ -29,12 +29,12 @@ if ("scrollRestoration" in history) {
 </script>
 
 <template>
-  <div class="min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-cyan-500/20 selection:text-cyan-200">
+  <div class="portfolio-shell min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-cyan-500/20 selection:text-cyan-200">
+    <NavbarCustomized @open-palette="handleOpenPalette" />
     <div id="theme-content" class="flex flex-col flex-grow">
-      <NavbarCustomized @open-palette="handleOpenPalette" />
       <main class="flex-grow">
       <AboutMe />
-      <div data-aos="fade-up">
+      <div class="activity-band" data-aos="fade-up">
         <GitHubHeatmap />
       </div>
       <div data-aos="fade-up">

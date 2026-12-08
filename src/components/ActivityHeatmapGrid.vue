@@ -43,12 +43,12 @@ const getLevel = (total) => {
 
 const getColor = (level) => {
   switch (level) {
-    case -1: return '#475569';
-    case 1: return '#164e63'; // cyan-900
-    case 2: return '#0e7490'; // cyan-700
-    case 3: return '#06b6d4'; // cyan-500
-    case 4: return '#22d3ee'; // cyan-400
-    default: return 'rgba(255, 255, 255, 0.05)';
+    case -1: return 'var(--heatmap-missing, #475569)';
+    case 1: return 'var(--heatmap-low, #164e63)';
+    case 2: return 'var(--heatmap-medium, #0e7490)';
+    case 3: return 'var(--heatmap-high, #06b6d4)';
+    case 4: return 'var(--heatmap-peak, #22d3ee)';
+    default: return 'var(--heatmap-empty, rgba(255, 255, 255, 0.05))';
   }
 };
 
@@ -113,7 +113,7 @@ onMounted(() => {
   <div class="mb-3 flex flex-wrap items-center gap-2">
     <button v-for="(label, key) in filters" :key="key" type="button" :aria-pressed="mode === key"
       class="rounded-lg border px-2.5 py-1 text-xs"
-      :class="mode === key ? 'border-cyan-400/40 bg-cyan-400/10 text-cyan-200' : 'border-white/10 text-slate-300'"
+      :class="mode === key ? 'theme-selection border-cyan-400/40 bg-cyan-400/10 text-cyan-200' : 'border-white/10 text-slate-300'"
       @click="mode = key">{{ label }}</button>
   </div>
   <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">

@@ -2,11 +2,20 @@
 import { ref, computed } from "vue";
 import { achievements, codolioBadges } from "../data/portfolioData.js";
 import { platformLabel, formatDate } from "../data/activityFormat.js";
+import ProfileDropdown from "./ProfileDropdown.vue";
 
 const badgePlatform = ref("");
 const badgeYear = ref("");
 const badgePlatforms = [...new Set(codolioBadges.map(badge => badge.platform).filter(Boolean))].sort();
 const badgeYears = [...new Set(codolioBadges.map(badge => badge.earnedOn?.slice(0, 4)).filter(Boolean))].sort().reverse();
+const badgePlatformOptions = [
+  { value: "", label: "All platforms" },
+  ...badgePlatforms.map(platform => ({ value: platform, label: platformLabel(platform) }))
+];
+const badgeYearOptions = [
+  { value: "", label: "All years" },
+  ...badgeYears.map(year => ({ value: year, label: year }))
+];
 const filteredBadges = computed(() => codolioBadges.filter(badge =>
   (!badgePlatform.value || badge.platform === badgePlatform.value) &&
   (!badgeYear.value || badge.earnedOn?.startsWith(badgeYear.value))
@@ -118,7 +127,7 @@ const filteredAchievements = computed(() => {
               </svg>
               View Document
             </a>
-            <span v-else class="text-slate-600">No document</span>
+            <span v-else class="text-slate-400">No document</span>
 
             <a
               v-if="item.linkedin"
@@ -140,25 +149,19 @@ const filteredAchievements = computed(() => {
       </div>
 
       <!-- Badges Section -->
-      <div class="mt-16 max-w-5xl mx-auto">
-        <div class="text-center mb-8">
-          <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Platform Badges</h3>
-          <div class="mt-3 flex justify-center gap-2">
-            <select v-model="badgePlatform" aria-label="Badge platform" class="rounded-lg border border-white/15 bg-slate-900 px-2 py-1.5 text-sm text-slate-300">
-              <option value="">All platforms</option>
-              <option v-for="platform in badgePlatforms" :key="platform" :value="platform">{{ platformLabel(platform) }}</option>
-            </select>
-            <select v-model="badgeYear" aria-label="Badge year" class="rounded-lg border border-white/15 bg-slate-900 px-2 py-1.5 text-sm text-slate-300">
-              <option value="">All years</option>
-              <option v-for="year in badgeYears" :key="year" :value="year">{{ year }}</option>
-            </select>
+      <section class="mt-16 max-w-5xl mx-auto" aria-labelledby="platform-badges">
+        <div class="text-center mb-6">
+          <h3 id="platform-badges" class="scroll-mt-24 text-xl sm:text-2xl font-bold text-white tracking-tight">Platform Badges</h3>
+          <div class="mx-auto mt-4 grid max-w-[22rem] grid-cols-2 gap-2 text-left sm:gap-4">
+            <ProfileDropdown v-model="badgePlatform" label="Badge platform" :options="badgePlatformOptions" />
+            <ProfileDropdown v-model="badgeYear" label="Badge year" :options="badgeYearOptions" />
           </div>
         </div>
         
-        <div class="glass-card rounded-2xl p-6 border border-white/5 relative overflow-hidden">
-          <p v-if="!filteredBadges.length" class="text-center text-sm text-slate-400">No badges match these filters.</p>
-          <!-- Scrollable Container -->
-          <div class="flex overflow-x-auto pb-4 pt-2 gap-6 items-center snap-x badge-scrollbar" style="scroll-behavior: smooth;">
+        <div class="glass-card rounded-2xl border border-white/5 px-4 py-4 sm:px-6">
+          <div class="badge-scrollbar contrast-focus flex h-44 snap-x items-start gap-6 overflow-x-auto overflow-y-hidden rounded-lg scroll-smooth pt-2 sm:h-48"
+            role="region" aria-label="Badge gallery" tabindex="0">
+            <p v-if="!filteredBadges.length" class="m-auto text-center text-sm text-slate-400">No badges match these filters.</p>
             <div 
               v-for="badge in filteredBadges"
               :key="badge.id || badge.name"
@@ -184,42 +187,42 @@ const filteredAchievements = computed(() => {
               </span>
             </div>
           </div>
-          
-          <!-- Fade edges for scroll indication -->
-          <div class="absolute top-0 bottom-0 left-0 w-8 sm:w-12 bg-gradient-to-r from-slate-900/90 to-transparent pointer-events-none"></div>
-          <div class="absolute top-0 bottom-0 right-0 w-8 sm:w-12 bg-gradient-to-l from-slate-900/90 to-transparent pointer-events-none"></div>
         </div>
-      </div>
+      </section>
     </div>
   </section>
 </template>
 
 <style scoped>
 .badge-scrollbar {
+  --badge-scrollbar-thumb: transparent;
+  --badge-scrollbar-track: transparent;
   scrollbar-width: thin;
-  scrollbar-color: rgba(6, 182, 212, 0.45) rgba(15, 23, 42, 0.6);
+  scrollbar-color: var(--badge-scrollbar-thumb) var(--badge-scrollbar-track);
 }
 
 .badge-scrollbar::-webkit-scrollbar {
   height: 6px;
 }
 
+.badge-scrollbar:is(:hover, :focus-within) {
+  --badge-scrollbar-thumb: var(--badge-thumb, #478ca8);
+  --badge-scrollbar-track: var(--badge-track, rgb(15 23 42 / 65%));
+}
+
 .badge-scrollbar::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.6);
-  border-radius: 9999px;
-  margin: 0 1.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: var(--badge-scrollbar-track);
 }
 
 .badge-scrollbar::-webkit-scrollbar-thumb {
-  background: linear-gradient(90deg, #06b6d4, #6366f1);
+  background: var(--badge-scrollbar-thumb);
   border-radius: 9999px;
-  box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
-  transition: all 0.3s ease;
 }
 
-.badge-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(90deg, #22d3ee, #818cf8);
-  box-shadow: 0 0 14px rgba(34, 211, 238, 0.8);
+@media (hover: none) {
+  .badge-scrollbar {
+    --badge-scrollbar-thumb: var(--badge-thumb, #478ca8);
+    --badge-scrollbar-track: var(--badge-track, rgb(15 23 42 / 65%));
+  }
 }
 </style>

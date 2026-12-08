@@ -63,7 +63,7 @@ const line = points => points.map(point => `${point.x},${point.y}`).join(' ');
           <span>Contest</span><span>Rank</span>
         </div>
         <ol ref="results" aria-label="Contest results" tabindex="0"
-          class="contest-results h-80 divide-y divide-white/10 overflow-y-auto overscroll-y-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-300">
+          class="contest-results contrast-focus h-80 divide-y divide-white/10 overflow-y-auto overscroll-y-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-300">
           <li v-if="!filtered.length" class="p-3 text-sm text-slate-400">No contest results available.</li>
           <li v-for="contest in filtered" :key="contest.platform + contest.date + contest.name"
             class="flex items-center justify-between gap-2 bg-slate-950/70 px-3 py-3 text-sm even:bg-slate-900/60">
@@ -88,8 +88,8 @@ const line = points => points.map(point => `${point.x},${point.y}`).join(' ');
           <ProfileDropdown v-if="filter === 'leetcode'" v-model="chartMetric" label="Chart metric" :options="chartOptions" />
         </div>
         <svg v-if="contestPoints.length > 1" class="mt-3 w-full" viewBox="0 0 320 100" role="img" :aria-label="'Contest ' + activeMetric + ' history'">
-          <polyline :points="line(contestPoints)" fill="none" stroke="#22d3ee" stroke-width="2" />
-          <circle v-for="point in contestPoints" :key="point.x" :cx="point.x" :cy="point.y" r="3" fill="#a5f3fc">
+          <polyline :points="line(contestPoints)" fill="none" stroke="var(--activity-chart-accent)" stroke-width="2" />
+          <circle v-for="point in contestPoints" :key="point.x" :cx="point.x" :cy="point.y" r="3" fill="var(--activity-chart-accent)">
             <title>{{ point.item.name }} · {{ activeMetric }} {{ point.item[activeMetric] }}</title>
           </circle>
         </svg>
@@ -104,7 +104,7 @@ const line = points => points.map(point => `${point.x},${point.y}`).join(' ');
         <ul class="mt-3 space-y-2">
           <li v-for="topic in topics.slice(0, 5)" :key="topic.name" class="grid grid-cols-[minmax(0,9rem)_1fr_auto] items-center gap-2 text-xs text-slate-300">
             <span>{{ topic.name }}</span>
-            <div class="h-1.5 rounded-full bg-white/10"><div class="h-full rounded-full bg-cyan-400/75" :style="{ width: (topic.count / topics[0].count * 100) + '%' }"></div></div>
+            <div class="h-1.5 rounded-full bg-white/10"><div class="h-full rounded-full bg-(--activity-chart-accent)" :style="{ width: (topic.count / topics[0].count * 100) + '%' }"></div></div>
             <span class="tabular-nums">{{ topic.count }}</span>
           </li>
         </ul>
@@ -113,8 +113,8 @@ const line = points => points.map(point => `${point.x},${point.y}`).join(' ');
       <section class="rounded-2xl border border-white/10 bg-slate-950/55 p-4 sm:p-5" aria-labelledby="solved-trend-title">
         <h4 id="solved-trend-title" class="font-semibold text-white">Solved count over time</h4>
         <svg v-if="solvedPoints.length > 1" class="mt-3 w-full" viewBox="0 0 320 100" role="img" aria-label="Weekly solved count history">
-          <polyline :points="line(solvedPoints)" fill="none" stroke="#22d3ee" stroke-width="2" />
-          <circle v-for="point in solvedPoints" :key="point.x" :cx="point.x" :cy="point.y" r="3" fill="#a5f3fc">
+          <polyline :points="line(solvedPoints)" fill="none" stroke="var(--activity-chart-accent)" stroke-width="2" />
+          <circle v-for="point in solvedPoints" :key="point.x" :cx="point.x" :cy="point.y" r="3" fill="var(--activity-chart-accent)">
             <title>{{ formatDate(point.item.date) }} · {{ point.item.totalSolved.toLocaleString() }} solved</title>
           </circle>
         </svg>

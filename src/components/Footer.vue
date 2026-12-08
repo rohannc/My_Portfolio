@@ -41,6 +41,7 @@ const openTerminal = () => {
           </button>
 
           <button
+            id="footer-back-to-top"
             @click="scrollToTop"
             type="button"
             data-tooltip="Scroll to Top"
