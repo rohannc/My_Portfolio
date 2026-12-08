@@ -19,10 +19,10 @@ export const personalInfo = {
   stats: [
     { label: "Current Role", value: "Visa", desc: "Software Engineer, Bengaluru" },
     { label: "WBJECA Rank", value: "Rank 17", desc: "State Entrance Exam 2024" },
-    { label: "Problems Solved", value: codolioStats.totalSolved || "1700+", desc: "All Platforms" },
+    { label: "Problems Solved", value: codolioStats.totalSolved ?? "—", desc: "All Platforms" },
     { label: "Global Rank", value: codolioStats.globalRank || "-", desc: "Codolio Platform" },
-    { label: "Codolio Rating", value: codolioStats.rating || "-", desc: "Max Rating" },
-    { label: "Max Streak", value: (codolioStats.maxStreak || "0") + " Days", desc: "Consistency" },
+    { label: "LeetCode Rating", value: codolioStats.platforms.find(platform => platform.name === "leetcode")?.currentRating ?? "—", desc: "Contest Rating" },
+    { label: "Max Streak", value: codolioStats.maxStreak == null ? "—" : codolioStats.maxStreak + " Days", desc: "Consistency" },
     { label: "Contests", value: codolioStats.contestsAttended || "-", desc: "Global Contests Attended" },
     { label: "Milestones", value: "9+", desc: "Hackathons & Championships" }
   ]

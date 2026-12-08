@@ -1,6 +1,9 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 
+import codolioStats from '../data/codolioStats.json';
+const solvedCount = codolioStats.totalSolved.toLocaleString();
+
 // 4 Real-World Pipelines Strictly Grounded in Rohan's Profile & Experience
 const pipelines = [
   {
@@ -360,7 +363,7 @@ const pipelines = [
     colorFrom: 'from-emerald-500',
     colorTo: 'to-teal-600',
     accent: '#34d399',
-    badge: '1,720+ Problems Solved',
+    badge: `${solvedCount} Problems Solved`,
     summary: 'Systematic problem-solving methodology breaking down competitive algorithmic challenges into optimal data structures and time/space complexity bounds.',
     stages: [
       {
@@ -454,11 +457,11 @@ const pipelines = [
         title: 'Platform Mastery & Contests',
         category: 'Platforms',
         input: 'Accepted Submissions on Online Judges',
-        output: '1,720+ Problems Solved Overall',
+        output: `${solvedCount} Problems Solved Overall`,
         role: 'Competitive Coding Mastery',
-        description: 'Demonstrates consistent, disciplined algorithmic problem solving across competitive coding platforms with over 1,720 problems solved.',
+        description: `Demonstrates consistent algorithmic problem solving across competitive coding platforms with ${solvedCount} problems solved.`,
         whyChosen: 'Highlights sustained analytical problem-solving skills, speed, and algorithmic depth.',
-        metric: '1,720+ Total Solved',
+        metric: `${solvedCount} Total Solved`,
         technologies: [
           { name: 'Codolio', role: 'Competitive Profile', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/leetcode.svg' },
           { name: 'LeetCode', role: 'Coding Platform', icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/leetcode.svg' },

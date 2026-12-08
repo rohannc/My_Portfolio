@@ -7,9 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "scrape": "node scripts/scrape-codolio.js",
-    "scrape-heatmap": "node scripts/scrape-heatmap.js",
-    "scrape-badges": "node scripts/scrape-badges.js"
+    "sync-portfolio": "node scripts/sync-portfolio.js",
+    "scrape": "node scripts/sync-portfolio.js stats",
+    "scrape-heatmap": "node scripts/sync-portfolio.js heatmap",
+    "scrape-badges": "node scripts/sync-portfolio.js badges"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

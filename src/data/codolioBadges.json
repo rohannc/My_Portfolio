@@ -1,154 +1,314 @@
 [
   {
+    "id": "leetcode:Nov LeetCoding Challenge:2026-11-30",
+    "name": "Nov LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2026-11-30",
+    "stars": null,
+    "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2026-11.png"
+  },
+  {
+    "id": "leetcode:Oct LeetCoding Challenge:2026-10-31",
     "name": "Oct LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2026-10-31",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2026-10.png"
   },
   {
+    "id": "leetcode:Annual Badge 2026:2026-10-30",
     "name": "Annual Badge 2026",
+    "platform": "leetcode",
+    "earnedOn": "2026-10-30",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/others/2026_1080_1080.png"
   },
   {
+    "id": "leetcode:Sep LeetCoding Challenge:2026-09-30",
     "name": "Sep LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2026-09-30",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2026-9.png"
   },
   {
+    "id": "leetcode:Aug LeetCoding Challenge:2026-08-31",
     "name": "Aug LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2026-08-31",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2026-8.png"
   },
   {
+    "id": "leetcode:Jul LeetCoding Challenge:2026-07-31",
     "name": "Jul LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2026-07-31",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2026-7.png"
   },
   {
+    "id": "leetcode:200 Days Badge 2026:2026-07-20",
     "name": "200 Days Badge 2026",
+    "platform": "leetcode",
+    "earnedOn": "2026-07-20",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/others/200_1080_1080.png"
   },
   {
+    "id": "leetcode:Jun LeetCoding Challenge:2026-06-30",
     "name": "Jun LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2026-06-30",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2026-6.png"
   },
   {
+    "id": "leetcode:May LeetCoding Challenge:2026-05-31",
     "name": "May LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2026-05-31",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2026-5.png"
   },
   {
+    "id": "leetcode:Apr LeetCoding Challenge:2026-04-30",
     "name": "Apr LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2026-04-30",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2026-4.png"
   },
   {
+    "id": "leetcode:100 Days Badge 2026:2026-04-10",
     "name": "100 Days Badge 2026",
+    "platform": "leetcode",
+    "earnedOn": "2026-04-10",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/others/100_1080_1080.png"
   },
   {
+    "id": "leetcode:Mar LeetCoding Challenge:2026-03-31",
     "name": "Mar LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2026-03-31",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2026-3.png"
   },
   {
+    "id": "leetcode:500 Days Badge:2026-03-30",
     "name": "500 Days Badge",
+    "platform": "leetcode",
+    "earnedOn": "2026-03-30",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/marketing/lg500.png"
   },
   {
+    "id": "leetcode:Feb LeetCoding Challenge:2026-02-28",
     "name": "Feb LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2026-02-28",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2026-2.png"
   },
   {
+    "id": "leetcode:50 Days Badge 2026:2026-02-19",
     "name": "50 Days Badge 2026",
+    "platform": "leetcode",
+    "earnedOn": "2026-02-19",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/others/50_1080_1080.png"
   },
   {
+    "id": "leetcode:Jan LeetCoding Challenge:2026-01-31",
     "name": "Jan LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2026-01-31",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2026-1.png"
   },
   {
+    "id": "leetcode:Dec LeetCoding Challenge:2025-12-31",
     "name": "Dec LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2025-12-31",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2025-12.png"
   },
   {
+    "id": "leetcode:Nov LeetCoding Challenge:2025-11-30",
     "name": "Nov LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2025-11-30",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2025-11.png"
   },
   {
+    "id": "leetcode:365 Days Badge:2025-11-15",
     "name": "365 Days Badge",
+    "platform": "leetcode",
+    "earnedOn": "2025-11-15",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/marketing/lg365.png"
   },
   {
+    "id": "leetcode:Oct LeetCoding Challenge:2025-10-31",
     "name": "Oct LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2025-10-31",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2025-10.png"
   },
   {
+    "id": "leetcode:Annual Badge 2025:2025-10-28",
     "name": "Annual Badge 2025",
+    "platform": "leetcode",
+    "earnedOn": "2025-10-28",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/others/2025_lg.png"
   },
   {
+    "id": "leetcode:Sep LeetCoding Challenge:2025-09-30",
     "name": "Sep LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2025-09-30",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2025-9.png"
   },
   {
+    "id": "leetcode:Aug LeetCoding Challenge:2025-08-31",
     "name": "Aug LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2025-08-31",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2025-8.png"
   },
   {
+    "id": "leetcode:Jul LeetCoding Challenge:2025-07-31",
     "name": "Jul LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2025-07-31",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2025-7.png"
   },
   {
+    "id": "leetcode:200 Days Badge 2025:2025-07-19",
     "name": "200 Days Badge 2025",
+    "platform": "leetcode",
+    "earnedOn": "2025-07-19",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/others/lg200.png"
   },
   {
+    "id": "leetcode:Jun LeetCoding Challenge:2025-06-30",
     "name": "Jun LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2025-06-30",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2025-6.png"
   },
   {
+    "id": "leetcode:May LeetCoding Challenge:2025-05-31",
     "name": "May LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2025-05-31",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2025-5.png"
   },
   {
+    "id": "leetcode:Apr LeetCoding Challenge:2025-04-30",
     "name": "Apr LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2025-04-30",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2025-4.png"
   },
   {
+    "id": "leetcode:100 Days Badge 2025:2025-04-10",
     "name": "100 Days Badge 2025",
+    "platform": "leetcode",
+    "earnedOn": "2025-04-10",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/others/lg25100.png"
   },
   {
+    "id": "leetcode:Mar LeetCoding Challenge:2025-04-01",
     "name": "Mar LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2025-04-01",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2025-3.png"
   },
   {
+    "id": "leetcode:Feb LeetCoding Challenge:2025-02-28",
     "name": "Feb LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2025-02-28",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2025-2.png"
   },
   {
+    "id": "leetcode:50 Days Badge 2025:2025-02-20",
     "name": "50 Days Badge 2025",
+    "platform": "leetcode",
+    "earnedOn": "2025-02-20",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/others/lg2550.png"
   },
   {
+    "id": "leetcode:Jan LeetCoding Challenge:2025-01-31",
     "name": "Jan LeetCoding Challenge",
+    "platform": "leetcode",
+    "earnedOn": "2025-01-31",
+    "stars": null,
     "url": "https://assets.leetcode.com/static_assets/public/images/badges/dcc-2025-1.png"
   },
   {
-    "name": "Problem Solving",
-    "url": "https://hrcdn.net/fcore/assets/badges/problem-solving-ecaf59a612.svg"
+    "id": "codechef:Received for maintaining a streak of 5 days:",
+    "name": "Received for maintaining a streak of 5 days",
+    "platform": "codechef",
+    "earnedOn": null,
+    "stars": null,
+    "url": "https://cdn.codechef.com/images/badges/streak/bronze.svg"
   },
   {
-    "name": "Python",
-    "url": "https://hrcdn.net/fcore/assets/badges/python-f70befd824.svg"
-  },
-  {
-    "name": "C",
-    "url": "https://hrcdn.net/fcore/assets/badges/c-d1985901e6.svg"
-  },
-  {
-    "name": "Arrays",
-    "url": "https://codolio.com/badges/codestudio_achiever.svg"
-  },
-  {
+    "id": "codechef:Received for solving 50 Problems:",
     "name": "Received for solving 50 Problems",
+    "platform": "codechef",
+    "earnedOn": null,
+    "stars": null,
     "url": "https://cdn.codechef.com/images/badges/problem/bronze.svg"
   },
   {
-    "name": "Received for maintaining a streak of 5 days",
-    "url": "https://cdn.codechef.com/images/badges/streak/bronze.svg"
+    "id": "codestudio:Arrays:",
+    "name": "Arrays",
+    "platform": "codestudio",
+    "earnedOn": null,
+    "stars": null,
+    "url": "https://codolio.com/badges/codestudio_achiever.svg"
+  },
+  {
+    "id": "hackerrank:C:",
+    "name": "C",
+    "platform": "hackerrank",
+    "earnedOn": null,
+    "stars": 2,
+    "url": "https://hrcdn.net/fcore/assets/badges/c-d1985901e6.svg"
+  },
+  {
+    "id": "hackerrank:Problem Solving:",
+    "name": "Problem Solving",
+    "platform": "hackerrank",
+    "earnedOn": null,
+    "stars": 1,
+    "url": "https://hrcdn.net/fcore/assets/badges/problem-solving-ecaf59a612.svg"
+  },
+  {
+    "id": "hackerrank:Python:",
+    "name": "Python",
+    "platform": "hackerrank",
+    "earnedOn": null,
+    "stars": 3,
+    "url": "https://hrcdn.net/fcore/assets/badges/python-f70befd824.svg"
   }
 ]

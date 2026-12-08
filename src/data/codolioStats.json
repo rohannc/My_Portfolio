@@ -1,108 +1,407 @@
 {
-  "totalSolved": "2283",
-  "globalRank": "1483",
-  "rating": "1498",
-  "maxStreak": "287",
-  "contestsAttended": "28",
-  "activeDays": "755",
+  "totalSolved": 1820,
+  "globalRank": 2115,
+  "contestsAttended": 28,
+  "activeDays": 759,
+  "maxStreak": 287,
+  "currentStreak": 7,
   "platforms": [
     {
       "name": "leetcode",
       "userName": "rohanch0108003",
-      "profileUrl": "",
-      "totalSolved": 924,
+      "profileUrl": null,
+      "verified": true,
+      "totalSolved": 928,
       "easy": 299,
-      "medium": 469,
-      "hard": 156,
-      "rating": 1498,
-      "rank": "401832",
+      "medium": 472,
+      "hard": 157,
+      "currentRating": 1498,
+      "peakRating": 1498,
+      "rank": null,
       "userLevelName": null,
       "stars": null,
-      "avatar": "https://assets.leetcode.com/users/rohanch0108003/avatar_1731349388.png"
+      "avatar": "https://assets.leetcode.com/users/rohanch0108003/avatar_1731349388.png",
+      "contests": [
+        {
+          "name": "Weekly Contest 436",
+          "date": "2025-02-09T02:30:00.000Z",
+          "rank": 13837,
+          "rating": 1477
+        },
+        {
+          "name": "Weekly Contest 437",
+          "date": "2025-02-16T02:30:00.000Z",
+          "rank": 29651,
+          "rating": 1413
+        },
+        {
+          "name": "Weekly Contest 438",
+          "date": "2025-02-23T02:30:00.000Z",
+          "rank": 15182,
+          "rating": 1412
+        },
+        {
+          "name": "Biweekly Contest 151",
+          "date": "2025-03-01T14:30:00.000Z",
+          "rank": 11071,
+          "rating": 1435
+        },
+        {
+          "name": "Weekly Contest 451",
+          "date": "2025-05-25T02:30:00.000Z",
+          "rank": 14647,
+          "rating": 1415
+        },
+        {
+          "name": "Biweekly Contest 158",
+          "date": "2025-06-07T14:30:00.000Z",
+          "rank": 14079,
+          "rating": 1404
+        },
+        {
+          "name": "Biweekly Contest 161",
+          "date": "2025-07-19T14:30:00.000Z",
+          "rank": 4970,
+          "rating": 1458
+        },
+        {
+          "name": "Weekly Contest 459",
+          "date": "2025-07-20T02:30:00.000Z",
+          "rank": 17950,
+          "rating": 1438
+        },
+        {
+          "name": "Biweekly Contest 163",
+          "date": "2025-08-16T14:30:00.000Z",
+          "rank": 14140,
+          "rating": 1439
+        },
+        {
+          "name": "Weekly Contest 464",
+          "date": "2025-08-24T02:30:00.000Z",
+          "rank": 11342,
+          "rating": 1453
+        },
+        {
+          "name": "Biweekly Contest 169",
+          "date": "2025-11-08T14:30:00.000Z",
+          "rank": 5061,
+          "rating": 1498
+        },
+        {
+          "name": "Weekly Contest 477",
+          "date": "2025-11-23T02:30:00.000Z",
+          "rank": 10844,
+          "rating": 1498
+        }
+      ],
+      "topics": [
+        {
+          "name": "Arrays",
+          "count": 576
+        },
+        {
+          "name": "String",
+          "count": 233
+        },
+        {
+          "name": "HashMap and Set",
+          "count": 202
+        },
+        {
+          "name": "Math",
+          "count": 190
+        },
+        {
+          "name": "Sorting",
+          "count": 138
+        },
+        {
+          "name": "Dynamic Programming",
+          "count": 135
+        },
+        {
+          "name": "Greedy Algorithms",
+          "count": 115
+        },
+        {
+          "name": "Matrix",
+          "count": 91
+        },
+        {
+          "name": "Binary Search",
+          "count": 90
+        },
+        {
+          "name": "Simulation",
+          "count": 73
+        },
+        {
+          "name": "Two Pointers",
+          "count": 72
+        },
+        {
+          "name": "Bit Manipulation",
+          "count": 65
+        }
+      ]
     },
     {
       "name": "hackerrank",
       "userName": "chakrabortyroha2",
-      "profileUrl": "",
+      "profileUrl": null,
+      "verified": true,
       "totalSolved": 25,
       "easy": 0,
       "medium": 0,
       "hard": 0,
-      "rating": null,
+      "currentRating": null,
+      "peakRating": null,
       "rank": null,
       "userLevelName": null,
       "stars": null,
-      "avatar": null
+      "avatar": null,
+      "contests": [],
+      "topics": []
     },
     {
       "name": "geeksforgeeks",
       "userName": "rohannju",
-      "profileUrl": "",
-      "totalSolved": 719,
+      "profileUrl": null,
+      "verified": true,
+      "totalSolved": 723,
       "easy": 153,
-      "medium": 456,
+      "medium": 460,
       "hard": 97,
-      "rating": null,
+      "currentRating": null,
+      "peakRating": null,
       "rank": null,
       "userLevelName": null,
       "stars": null,
-      "avatar": "https://media.geeksforgeeks.org/auth/profile/y2ifix4f8t3vjj1djjpy"
+      "avatar": "https://media.geeksforgeeks.org/auth/profile/y2ifix4f8t3vjj1djjpy",
+      "contests": [],
+      "topics": [
+        {
+          "name": "Algorithms",
+          "count": 319
+        },
+        {
+          "name": "Arrays",
+          "count": 167
+        },
+        {
+          "name": "Dynamic Programming",
+          "count": 110
+        },
+        {
+          "name": "Strings",
+          "count": 78
+        },
+        {
+          "name": "Trees",
+          "count": 48
+        },
+        {
+          "name": "Mathematical",
+          "count": 46
+        },
+        {
+          "name": "HashMap and Set",
+          "count": 44
+        },
+        {
+          "name": "Queue and Stacks",
+          "count": 43
+        },
+        {
+          "name": "Sorting",
+          "count": 43
+        },
+        {
+          "name": "Graphs",
+          "count": 41
+        },
+        {
+          "name": "Matrix",
+          "count": 41
+        },
+        {
+          "name": "Searching",
+          "count": 33
+        }
+      ]
     },
     {
       "name": "codestudio",
       "userName": "9fd753c0-54b1-46c4-908b-ccde60189e2f",
-      "profileUrl": "",
+      "profileUrl": null,
+      "verified": true,
       "totalSolved": 34,
       "easy": 28,
       "medium": 6,
       "hard": 0,
-      "rating": null,
-      "rank": "Beginner",
+      "currentRating": null,
+      "peakRating": 0,
+      "rank": null,
       "userLevelName": "Champion",
       "stars": null,
-      "avatar": "https://files.codingninjas.in/active_-badges_-contest-rating-2-1717001720.png"
+      "avatar": "https://files.codingninjas.in/active_-badges_-contest-rating-2-1717001720.png",
+      "contests": [],
+      "topics": []
     },
     {
       "name": "codechef",
       "userName": "rohannc",
-      "profileUrl": "",
+      "profileUrl": null,
+      "verified": true,
       "totalSolved": 74,
-      "easy": 0,
-      "medium": 0,
-      "hard": 0,
-      "rating": 910,
+      "easy": null,
+      "medium": null,
+      "hard": null,
+      "currentRating": 910,
+      "peakRating": 910,
       "rank": null,
       "userLevelName": null,
       "stars": 1,
-      "avatar": null
+      "avatar": null,
+      "contests": [
+        {
+          "name": "Starters 172 (Rated)",
+          "date": "2025-02-05T00:00:00.000Z",
+          "rank": 28839,
+          "rating": 813
+        },
+        {
+          "name": "Starters 173 (Rated upto < 2700)",
+          "date": "2025-02-12T00:00:00.000Z",
+          "rank": 21077,
+          "rating": 910
+        }
+      ],
+      "topics": []
     },
     {
       "name": "codeforces",
       "userName": "Rohannc01",
-      "profileUrl": "",
-      "totalSolved": 507,
-      "easy": 0,
-      "medium": 0,
-      "hard": 0,
-      "rating": 935,
-      "rank": "newbie",
+      "profileUrl": null,
+      "verified": true,
+      "totalSolved": 36,
+      "easy": null,
+      "medium": null,
+      "hard": null,
+      "currentRating": 935,
+      "peakRating": 967,
+      "rank": null,
       "userLevelName": null,
       "stars": null,
-      "avatar": "https://userpic.codeforces.org/4413630/title/b03626f1eda94a9c.jpg"
+      "avatar": "https://userpic.codeforces.org/4413630/title/b03626f1eda94a9c.jpg",
+      "contests": [
+        {
+          "name": "Codeforces Round 1003 (Div. 4)",
+          "date": "2025-02-09T16:50:00.000Z",
+          "rank": 28524,
+          "rating": 353
+        },
+        {
+          "name": "Codeforces Round 1029 (Div. 3)",
+          "date": "2025-06-08T16:50:00.000Z",
+          "rank": 14645,
+          "rating": 616
+        },
+        {
+          "name": "Codeforces Round 1034 (Div. 3)",
+          "date": "2025-07-01T16:50:00.000Z",
+          "rank": 17222,
+          "rating": 788
+        },
+        {
+          "name": "Codeforces Round 1044 (Div. 2)",
+          "date": "2025-08-24T16:35:00.000Z",
+          "rank": 11584,
+          "rating": 923
+        },
+        {
+          "name": "Codeforces Round 1047 (Div. 3)",
+          "date": "2025-09-07T16:50:00.000Z",
+          "rank": 21049,
+          "rating": 923
+        },
+        {
+          "name": "Codeforces Round 1062 (Div. 4)",
+          "date": "2025-10-28T16:50:00.000Z",
+          "rank": 13862,
+          "rating": 967
+        },
+        {
+          "name": "Codeforces Round 1064 (Div. 2)",
+          "date": "2025-11-16T16:35:00.000Z",
+          "rank": 7776,
+          "rating": 964
+        },
+        {
+          "name": "Codeforces Round 1065 (Div. 3)",
+          "date": "2025-11-20T17:05:00.000Z",
+          "rank": 12388,
+          "rating": 935
+        }
+      ],
+      "topics": []
     },
     {
       "name": "atcoder",
       "userName": "Rohannc",
-      "profileUrl": "",
+      "profileUrl": null,
+      "verified": true,
       "totalSolved": 0,
-      "easy": 0,
-      "medium": 0,
-      "hard": 0,
-      "rating": 28,
+      "easy": null,
+      "medium": null,
+      "hard": null,
+      "currentRating": 28,
+      "peakRating": 28,
       "rank": null,
       "userLevelName": null,
       "stars": null,
-      "avatar": null
+      "avatar": null,
+      "contests": [
+        {
+          "name": "AtCoder Beginner Contest 393",
+          "date": "2025-02-15T13:40:00.000Z",
+          "rank": 10408,
+          "rating": 2
+        },
+        {
+          "name": "AtCoder Beginner Contest 395",
+          "date": "2025-03-01T13:40:00.000Z",
+          "rank": 11051,
+          "rating": 6
+        },
+        {
+          "name": "AtCoder Beginner Contest 396",
+          "date": "2025-03-08T13:40:00.000Z",
+          "rank": 11156,
+          "rating": 11
+        },
+        {
+          "name": "OMRON Corporation Programming Contest 2025 (AtCoder Beginner Contest 397)",
+          "date": "2025-03-15T13:40:00.000Z",
+          "rank": 11604,
+          "rating": 14
+        },
+        {
+          "name": "AtCoder Beginner Contest 400",
+          "date": "2025-04-05T13:40:00.000Z",
+          "rank": 10822,
+          "rating": 16
+        },
+        {
+          "name": "AtCoder Beginner Contest 405",
+          "date": "2025-05-10T13:40:00.000Z",
+          "rank": 9736,
+          "rating": 28
+        }
+      ],
+      "topics": []
     }
-  ]
+  ],
+  "publishedOn": "2026-12-08"
 }

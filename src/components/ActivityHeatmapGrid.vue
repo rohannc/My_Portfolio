@@ -1,6 +1,18 @@
 <script setup>
 import { computed, ref, onMounted } from 'vue';
 import heatmapData from '../data/heatmapStats.json';
+import stats from '../data/codolioStats.json';
+import { formatDate } from '../data/activityFormat.js';
+
+const mode = ref('total');
+const filters = { total: 'Combined', github: 'GitHub', codolio: 'Coding submissions' };
+const recent = computed(() => heatmapData.days.slice(-30));
+const summary = computed(() => ['github', 'codolio'].map(key => ({
+  key,
+  count: recent.value.reduce((sum, day) => sum + (day[key] ?? 0), 0),
+  complete: recent.value.every(day => day[key] != null)
+})));
+const countsForDay = day => `${day.github ?? 'Unavailable'} GitHub contributions · ${day.codolio ?? 'Unavailable'} coding submissions`;
 
 const tooltipContent = ref('');
 const showTooltip = ref(false);
@@ -9,19 +21,10 @@ const tooltipY = ref(0);
 
 const handleMouseOver = (event, day) => {
   const rect = event.target.getBoundingClientRect();
-  tooltipX.value = rect.left + window.scrollX + rect.width / 2;
-  tooltipY.value = rect.top + window.scrollY - 10;
+  tooltipX.value = Math.min(window.innerWidth - 100, Math.max(100, rect.left + rect.width / 2));
+  tooltipY.value = rect.top - 10;
   
-  const formattedDate = new Date(day.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-  const total = day.total;
-  let text = '';
-  if (total === 0) {
-    text = `No activity on ${formattedDate}`;
-  } else {
-    text = `${total} total activity (${day.github} GitHub, ${day.codolio} Codolio) on ${formattedDate}`;
-  }
-  
-  tooltipContent.value = text;
+  tooltipContent.value = `${formatDate(day.date)} · ${countsForDay(day)}`;
   showTooltip.value = true;
 };
 
@@ -30,6 +33,7 @@ const handleMouseLeave = () => {
 };
 
 const getLevel = (total) => {
+  if (total == null) return -1;
   if (total === 0) return 0;
   if (total <= 2) return 1;
   if (total <= 5) return 2;
@@ -39,6 +43,7 @@ const getLevel = (total) => {
 
 const getColor = (level) => {
   switch (level) {
+    case -1: return '#475569';
     case 1: return '#164e63'; // cyan-900
     case 2: return '#0e7490'; // cyan-700
     case 3: return '#06b6d4'; // cyan-500
@@ -71,11 +76,11 @@ const monthLabels = computed(() => {
     
     // Parse date securely
     const dateObj = new Date(week[0].date);
-    const month = dateObj.getMonth();
+    const month = dateObj.getUTCMonth();
     
     if (month !== lastMonth) {
       labels.push({
-        text: dateObj.toLocaleString('en-US', { month: 'short' }),
+        text: dateObj.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }),
         x: index
       });
       lastMonth = month;
@@ -104,6 +109,18 @@ onMounted(() => {
 </script>
 
 <template>
+  <div class="w-full min-w-0">
+  <div class="mb-3 flex flex-wrap items-center gap-2">
+    <button v-for="(label, key) in filters" :key="key" type="button" :aria-pressed="mode === key"
+      class="rounded-lg border px-2.5 py-1 text-xs"
+      :class="mode === key ? 'border-cyan-400/40 bg-cyan-400/10 text-cyan-200' : 'border-white/10 text-slate-300'"
+      @click="mode = key">{{ label }}</button>
+  </div>
+  <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">
+    <span>Last 30 dates:</span>
+    <span v-for="item in summary" :key="item.key">{{ item.count }} {{ item.key === 'github' ? 'GitHub contributions' : 'coding submissions' }}{{ item.complete ? '' : ' (partial)' }}</span>
+    <span v-if="stats.currentStreak != null">Coding streak {{ stats.currentStreak }} days · Longest {{ stats.maxStreak }} days</span>
+  </div>
   <div ref="scrollContainer" class="relative w-full overflow-x-auto custom-scrollbar pb-3">
     <div class="min-w-fit flex justify-center">
       <svg width="980" height="164" class="heatmap-svg mx-auto">
@@ -131,12 +148,12 @@ onMounted(() => {
                 :y="dayIndex * 18" 
                 rx="3" 
                 ry="3" 
-                :fill="getColor(getLevel(day.total))"
+                :fill="getColor(getLevel(day[mode]))"
                 class="transition-all duration-200 hover:stroke-white hover:stroke-1 cursor-pointer"
                 @mouseover="(e) => handleMouseOver(e, day)"
                 @mouseleave="handleMouseLeave"
                 @click="(e) => handleMouseOver(e, day)"
-              />
+              ><title>{{ formatDate(day.date) }} · {{ countsForDay(day) }}</title></rect>
             </g>
           </g>
           
@@ -155,6 +172,7 @@ onMounted(() => {
         <div class="absolute w-2 h-2 bg-slate-900 border-b border-r border-white/10 transform rotate-45 -bottom-1 left-1/2 -translate-x-1/2"></div>
       </div>
     </Teleport>
+  </div>
   </div>
 </template>
 

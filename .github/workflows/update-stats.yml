@@ -1,37 +1,57 @@
-name: Sync Codolio Stats and Heatmap
+name: Sync portfolio data
 
 on:
   schedule:
-    - cron: '0 0 * * *' # Run daily at midnight UTC
-  workflow_dispatch: # Allow manual trigger
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+    inputs:
+      accept_large_changes:
+        description: Accept a verified large solved-count correction
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+
+concurrency:
+  group: portfolio-data-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-
-      - name: Install Dependencies
-        run: npm ci
-
-      - name: Run Stats and Heatmap Sync
+          node-version: '24'
+      - name: Refresh portfolio data
+        id: sync
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PORTFOLIO_GITHUB_TOKEN: ${{ secrets.PORTFOLIO_GITHUB_TOKEN }}
+          ACCEPT_LARGE_CHANGES: ${{ inputs.accept_large_changes }}
         run: |
-          npm run scrape
-          npm run scrape-heatmap
-
-      - name: Commit and Push changes
+          if [ "$ACCEPT_LARGE_CHANGES" = "true" ]; then
+            npm run sync-portfolio -- --accept-large-changes
+          else
+            npm run sync-portfolio
+          fi
+      - name: Publish changed datasets
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/codolioStats.json src/data/heatmapStats.json
-          git commit -m "Sync : Refresh codolio stats and heatmap data" || exit 0
+          git add src/data/codolioStats.json src/data/codolioBadges.json src/data/heatmapStats.json
+          if [ -f src/data/solvedHistory.json ]; then
+            git add src/data/solvedHistory.json
+          fi
+          if git diff --cached --quiet; then
+            echo "No dataset changes" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          datasets=$(git diff --cached --name-only | sed 's|src/data/||; s|\.json$||' | paste -sd ',' -)
+          echo "Published datasets: $datasets" >> "$GITHUB_STEP_SUMMARY"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Sync portfolio: $datasets"
           git push
+      - name: Report incomplete refresh
+        if: steps.sync.outcome == 'failure'
+        run: exit 1

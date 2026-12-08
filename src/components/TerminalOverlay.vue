@@ -180,7 +180,7 @@ const executeCommand = async (customCmd = null) => {
         { type: 'kv', label: 'Education', value: 'Master of Computer Applications, Jadavpur University' },
         { type: 'kv', label: 'State Rank', value: 'WBJECA 2024 — General Merit Rank 17' },
         { type: 'kv', label: 'Focus', value: 'Autonomous AI Agents (LangGraph, MCP), Enterprise DevSecOps, Distributed Systems' },
-        { type: 'bullet', text: 'Passionate competitive programmer with 1,700+ problems solved across global platforms.' }
+        { type: 'bullet', text: `Passionate competitive programmer with ${codolioStats.totalSolved.toLocaleString()} problems solved across global platforms.` }
       ];
       break;
 
@@ -231,10 +231,10 @@ const executeCommand = async (customCmd = null) => {
         { 
           type: 'stat-grid', 
           items: [
-            { label: 'Total Problems', value: codolioStats.totalSolved || '1700+' },
+            { label: 'Total Problems', value: codolioStats.totalSolved ?? '—' },
             { label: 'State Rank', value: 'WBJECA Rank 17' },
-            { label: 'Max Streak', value: `${codolioStats.maxStreak || '287'} Days` },
-            { label: 'Contests', value: `${codolioStats.contestsAttended || '28'}+ Attended` }
+            { label: 'Max Streak', value: `${codolioStats.maxStreak ?? '—'} Days` },
+            { label: 'Contests', value: `${codolioStats.contestsAttended ?? '—'} Attended` }
           ]
         },
         { type: 'bullet', text: 'Platform Distribution: LeetCode (880) • GeeksforGeeks (671) • CodeChef (74) • Codeforces (36)' },

@@ -1,6 +1,16 @@
 <script setup>
 import { ref, computed } from "vue";
 import { achievements, codolioBadges } from "../data/portfolioData.js";
+import { platformLabel, formatDate } from "../data/activityFormat.js";
+
+const badgePlatform = ref("");
+const badgeYear = ref("");
+const badgePlatforms = [...new Set(codolioBadges.map(badge => badge.platform).filter(Boolean))].sort();
+const badgeYears = [...new Set(codolioBadges.map(badge => badge.earnedOn?.slice(0, 4)).filter(Boolean))].sort().reverse();
+const filteredBadges = computed(() => codolioBadges.filter(badge =>
+  (!badgePlatform.value || badge.platform === badgePlatform.value) &&
+  (!badgeYear.value || badge.earnedOn?.startsWith(badgeYear.value))
+));
 
 const selectedFilter = ref("all");
 
@@ -133,30 +143,44 @@ const filteredAchievements = computed(() => {
       <div class="mt-16 max-w-5xl mx-auto">
         <div class="text-center mb-8">
           <h3 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Platform Badges</h3>
-          <p class="text-sm text-slate-400 mt-2">A collection of badges earned across various coding platforms like LeetCode, HackerRank, and CodeChef.</p>
+          <div class="mt-3 flex justify-center gap-2">
+            <select v-model="badgePlatform" aria-label="Badge platform" class="rounded-lg border border-white/15 bg-slate-900 px-2 py-1.5 text-sm text-slate-300">
+              <option value="">All platforms</option>
+              <option v-for="platform in badgePlatforms" :key="platform" :value="platform">{{ platformLabel(platform) }}</option>
+            </select>
+            <select v-model="badgeYear" aria-label="Badge year" class="rounded-lg border border-white/15 bg-slate-900 px-2 py-1.5 text-sm text-slate-300">
+              <option value="">All years</option>
+              <option v-for="year in badgeYears" :key="year" :value="year">{{ year }}</option>
+            </select>
+          </div>
         </div>
         
         <div class="glass-card rounded-2xl p-6 border border-white/5 relative overflow-hidden">
+          <p v-if="!filteredBadges.length" class="text-center text-sm text-slate-400">No badges match these filters.</p>
           <!-- Scrollable Container -->
           <div class="flex overflow-x-auto pb-4 pt-2 gap-6 items-center snap-x badge-scrollbar" style="scroll-behavior: smooth;">
             <div 
-              v-for="(badge, idx) in codolioBadges" 
-              :key="idx"
+              v-for="badge in filteredBadges"
+              :key="badge.id || badge.name"
               class="flex-shrink-0 flex flex-col items-center justify-center gap-3 w-28 group snap-center cursor-pointer select-none"
             >
               <div class="w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center rounded-full bg-slate-800/50 border border-white/10 group-hover:border-cyan-500/50 group-hover:bg-slate-800 transition-all duration-300 p-2 shadow-lg">
                 <img 
+                  v-if="badge.url"
                   :src="badge.url" 
                   :alt="badge.name" 
                   loading="lazy"
                   decoding="async"
-                  crossorigin="anonymous"
                   class="w-full h-full object-contain filter drop-shadow-md group-hover:scale-110 transition-transform duration-300"
-                  @error="(e) => e.target.style.opacity = '0.5'"
+                  @error="(e) => e.target.hidden = true"
                 />
+                <span v-else class="text-xs text-cyan-300">{{ platformLabel(badge.platform) }}</span>
               </div>
               <span class="text-[10px] sm:text-xs text-center font-medium text-slate-300 group-hover:text-cyan-400 transition-colors line-clamp-2 px-1">
                 {{ badge.name }}
+              </span>
+              <span v-if="badge.earnedOn || badge.stars" class="text-[10px] text-center text-slate-400">
+                {{ badge.earnedOn ? formatDate(badge.earnedOn) : '' }}{{ badge.stars ? ' · ' + badge.stars + ' ★' : '' }}
               </span>
             </div>
           </div>

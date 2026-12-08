@@ -1,10 +1,12 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref } from 'vue';
 import codolioStats from '../data/codolioStats.json';
+import CodingHistory from './CodingHistory.vue';
+import { formatDate } from '../data/activityFormat.js';
 import ActivityHeatmapGrid from './ActivityHeatmapGrid.vue';
 import DsaSkillRadarChart from './DsaSkillRadarChart.vue';
 
-const activeStatsView = ref('platforms'); // 'platforms' | 'radar'
+const activeStatsView = ref('platforms');
 
 // Platform metadata mapping
 const platformMeta = {
@@ -48,6 +50,10 @@ const platformMeta = {
     icon: 'https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/codingninjas.svg',
     url: 'https://www.naukri.com/code360'
   },
+  atcoder: {
+    title: 'AtCoder', color: '#b3c5dc', bg: '#19263b', border: '#425879',
+    icon: 'https://atcoder.jp/favicon.ico', url: 'https://atcoder.jp'
+  },
   hackerrank: {
     title: 'HackerRank',
     color: '#00EA64',
@@ -58,33 +64,30 @@ const platformMeta = {
   }
 };
 
-const primaryPlatforms = computed(() => {
-  const list = codolioStats.platforms || [];
-  return ['leetcode', 'geeksforgeeks']
-    .map(name => {
-      const p = list.find(item => item.name === name);
-      if (!p) return null;
-      return {
-        ...p,
-        meta: platformMeta[name]
-      };
-    })
-    .filter(Boolean);
-});
-
-const secondaryPlatforms = computed(() => {
-  const list = codolioStats.platforms || [];
-  return ['codechef', 'codeforces', 'codestudio', 'hackerrank']
-    .map(name => {
-      const p = list.find(item => item.name === name);
-      if (!p) return null;
-      return {
-        ...p,
-        meta: platformMeta[name]
-      };
-    })
-    .filter(Boolean);
-});
+const profileViews = [
+  { id: 'platforms', label: 'Platforms' },
+  { id: 'history', label: 'Contests & trends' },
+  { id: 'radar', label: 'Skill radar' }
+];
+const profiles = ['leetcode', 'geeksforgeeks', 'codeforces', 'codechef', 'atcoder', 'codestudio', 'hackerrank']
+  .map(name => {
+    const platform = codolioStats.platforms.find(item => item.name === name);
+    return platform ? { ...platform, meta: platformMeta[name] } : null;
+  })
+  .filter(Boolean);
+const difficulty = [
+  { key: 'easy', label: 'Easy', color: 'text-emerald-300' },
+  { key: 'medium', label: 'Medium', color: 'text-amber-300' },
+  { key: 'hard', label: 'Hard', color: 'text-rose-300' }
+];
+const metric = value => value == null ? '—' : Number(value).toLocaleString();
+function profileLink(platform) {
+  if (platform.profileUrl) return platform.profileUrl;
+  if (platform.name === 'atcoder' && platform.userName) {
+    return `https://atcoder.jp/users/${encodeURIComponent(platform.userName)}`;
+  }
+  return platform.meta.url;
+}
 </script>
 
 <template>
@@ -104,14 +107,14 @@ const secondaryPlatforms = computed(() => {
               Coding Activity & Platform Metrics
             </h3>
             <p class="text-sm text-slate-400">
-              A visual overview of commits and problem solving over the past year. 
-              <span class="text-cyan-400">Darker shades indicate more activity.</span>
+              GitHub contributions and coding submissions over the past year.
+              <span class="text-cyan-400">Brighter cells show more activity.</span>
             </p>
           </div>
           <div class="flex items-center justify-center sm:justify-start gap-2 px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 w-full sm:w-fit">
             <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            <span class="text-sm font-semibold text-cyan-300">{{ codolioStats.activeDays || '706' }} Active Days</span>
-            <span class="text-xs text-slate-400 font-mono">(Codolio)</span>
+            <span class="text-sm font-semibold text-cyan-300">{{ codolioStats.activeDays ?? '—' }} Active Days</span>
+            <span class="text-xs text-slate-400">(Codolio)</span>
           </div>
         </div>
         
@@ -120,246 +123,95 @@ const secondaryPlatforms = computed(() => {
           <ActivityHeatmapGrid />
         </div>
 
-        <!-- Dynamic Platform Stats Breakdown / DSA Skill Radar Switcher -->
-        <div>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-mono font-semibold tracking-wider text-cyan-400 uppercase">
-                {{ activeStatsView === 'platforms' ? 'Competitive Profiles' : 'Algorithmic Mastery' }}
-              </span>
-              <span class="text-xs text-slate-500">·</span>
-              <span class="text-xs text-slate-400">{{ codolioStats.totalSolved }} Total Solved</span>
+        <section aria-labelledby="competitive-profiles" class="border-t border-white/10 pt-6 sm:pt-8">
+          <div class="overflow-hidden rounded-2xl border border-cyan-300/15 bg-gradient-to-br from-cyan-950/55 via-slate-950/75 to-indigo-950/60">
+            <div class="grid items-center gap-4 px-4 py-5 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:gap-6">
+              <h3 id="competitive-profiles" class="scroll-mt-24 text-xl font-semibold tracking-tight text-white sm:text-2xl">Competitive Profiles</h3>
+              <dl class="grid grid-cols-2 gap-2 text-center sm:gap-3">
+                <div class="min-w-0 rounded-xl border border-cyan-200/15 bg-slate-950/45 px-3 py-3 sm:px-4">
+                  <dt class="text-xs font-medium text-cyan-100/75">Problems solved</dt>
+                  <dd class="font-heading mt-1 text-2xl font-semibold tabular-nums text-cyan-200 sm:text-4xl">{{ metric(codolioStats.totalSolved) }}</dd>
+                </div>
+                <div v-if="codolioStats.globalRank" class="min-w-0 rounded-xl border border-indigo-200/15 bg-slate-950/45 px-3 py-3 sm:px-4">
+                  <dt class="text-xs font-medium text-indigo-100/75">Codolio rank</dt>
+                  <dd class="font-heading mt-1 text-2xl font-semibold tabular-nums text-indigo-200 sm:text-4xl"><span class="mr-0.5 text-lg text-indigo-300/80 sm:text-2xl">#</span>{{ metric(codolioStats.globalRank) }}</dd>
+                </div>
+              </dl>
             </div>
-
-            <!-- View Switcher Pills (Hidden on mobile) -->
-            <div class="hidden sm:inline-flex p-1 rounded-xl bg-slate-900/90 border border-white/10 shadow-sm self-start sm:self-auto">
+            <div class="grid grid-cols-3 gap-1 border-t border-white/10 bg-slate-950/45 p-1.5 sm:flex sm:px-3" role="group" aria-label="Competitive profile views">
               <button
-                type="button"
-                @click="activeStatsView = 'platforms'"
-                class="flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-                :class="activeStatsView === 'platforms' 
-                  ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm' 
-                  : 'text-slate-400 hover:text-white'"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                </svg>
-                <span>Platform Breakdown</span>
-              </button>
-
-              <button
-                type="button"
-                @click="activeStatsView = 'radar'"
-                class="dsa-radar-tab-btn flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer"
-                :class="activeStatsView === 'radar' 
-                  ? 'bg-gradient-to-r from-purple-500 to-pink-600 text-white shadow-sm' 
-                  : 'text-slate-400 hover:text-white'"
-              >
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
-                </svg>
-                <span class="dsa-radar-tab-text">DSA Skill Radar</span>
-              </button>
+                v-for="view in profileViews" :key="view.id" type="button"
+                :aria-pressed="activeStatsView === view.id"
+                class="min-h-11 rounded-lg border px-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 sm:px-4 sm:text-sm"
+                :class="activeStatsView === view.id ? 'border-cyan-300/30 bg-cyan-300/15 text-cyan-100' : 'border-transparent text-slate-300 hover:bg-white/10 hover:text-white'"
+                @click="activeStatsView = view.id"
+              >{{ view.label }}</button>
             </div>
           </div>
 
-          <!-- View 1: Multi-Axis Algorithmic Skill Radar Chart (Desktop/Tablet only) -->
-          <div v-if="activeStatsView === 'radar'" class="hidden sm:block w-full">
+          <div v-if="activeStatsView === 'platforms'" class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12">
+            <article v-for="(platform, index) in profiles" :key="platform.name" data-platform-card
+              :class="[index < 3 ? 'lg:col-span-4' : 'lg:col-span-3', profiles.length % 2 && index === 0 ? 'sm:col-span-2' : '']"
+              class="flex min-w-0 flex-col rounded-2xl border border-white/10 bg-slate-950/55 p-4 text-center">
+              <div class="grid justify-items-center gap-2">
+                <div class="flex size-10 shrink-0 items-center justify-center rounded-xl border p-2"
+                  :style="{ backgroundColor: platform.meta.bg, borderColor: platform.meta.border }">
+                  <img :src="platform.meta.icon" alt="" class="size-full object-contain invert opacity-90"
+                    @error="event => event.target.hidden = true">
+                </div>
+                <div class="min-w-0 max-w-full">
+                  <h4 class="flex items-center justify-center gap-1.5 text-base font-semibold text-white">
+                    {{ platform.meta.title }}
+                    <span v-if="platform.verified" aria-label="Verified by Codolio" title="Verified by Codolio" class="text-xs text-cyan-300">✓</span>
+                  </h4>
+                  <p v-if="platform.userName" class="mt-0.5 break-all text-xs text-slate-400">@{{ platform.userName }}</p>
+                </div>
+              </div>
+              <dl class="mt-4 flex justify-evenly gap-2 border-t border-white/10 pt-3">
+                <div>
+                  <dt class="text-xs text-slate-400">Solved</dt>
+                  <dd class="mt-0.5 text-lg font-semibold tabular-nums text-white">{{ metric(platform.totalSolved) }}</dd>
+                </div>
+                <div v-if="platform.currentRating != null || platform.peakRating != null">
+                  <dt class="text-xs text-slate-400">Rating</dt>
+                  <dd class="mt-0.5 text-lg font-semibold tabular-nums text-cyan-200">{{ metric(platform.currentRating) }}</dd>
+                </div>
+                <div v-if="platform.peakRating != null">
+                  <dt class="text-xs text-slate-400">Peak</dt>
+                  <dd class="mt-0.5 text-lg font-semibold tabular-nums text-white">{{ metric(platform.peakRating) }}</dd>
+                </div>
+                <div v-else-if="platform.rank != null">
+                  <dt class="text-xs text-slate-400">Rank</dt>
+                  <dd class="mt-0.5 text-sm font-semibold tabular-nums text-white">#{{ metric(platform.rank) }}</dd>
+                </div>
+              </dl>
+              <ul v-if="difficulty.some(level => platform[level.key] > 0)" class="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 border-t border-white/10 pt-3 text-xs tabular-nums">
+                <li v-for="level in difficulty.filter(item => platform[item.key] != null)" :key="level.key" :class="level.color">
+                  {{ level.label }} {{ metric(platform[level.key]) }}
+                </li>
+              </ul>
+              <p v-else-if="platform.userLevelName || platform.stars" class="mt-3 text-xs text-amber-200">
+                {{ platform.userLevelName || (platform.stars + ' ★') }}
+              </p>
+              <div class="mt-auto pt-4">
+                <a :href="profileLink(platform)" target="_blank" rel="noopener noreferrer"
+                  :aria-label="'View ' + platform.meta.title + ' profile'"
+                  class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-amber-300/55 bg-amber-300/15 px-3.5 text-xs font-semibold text-amber-100 transition-colors hover:border-amber-200 hover:bg-amber-300 hover:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">
+                  View profile <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+          <div v-else-if="activeStatsView === 'radar'" class="mt-5 min-w-0">
             <DsaSkillRadarChart />
           </div>
-
-          <!-- View 2: Platform Cards (Row 1: LeetCode & GFG; Row 2: Secondary Platforms) -->
-          <div v-else>
-            <!-- First Row: 2 Major Cards (LeetCode & GeeksforGeeks) Double-Width -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-            <a
-              v-for="platform in primaryPlatforms"
-              :key="platform.name"
-              :href="platform.meta.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group block p-5 rounded-2xl bg-slate-900/70 border border-white/5 hover:border-white/20 transition-all duration-200 hover:-translate-y-0.5"
-            >
-              <div class="flex items-center justify-between mb-3">
-                <div class="flex items-center gap-3">
-                  <div 
-                    class="w-10 h-10 rounded-xl flex items-center justify-center p-2 border"
-                    :style="{ backgroundColor: platform.meta.bg, borderColor: platform.meta.border }"
-                  >
-                    <img 
-                      :src="platform.meta.icon" 
-                      :alt="platform.meta.title" 
-                      class="w-full h-full object-contain filter invert opacity-90"
-                      @error="(e) => e.target.style.display = 'none'"
-                    />
-                  </div>
-                  <div>
-                    <span class="text-sm font-bold text-white group-hover:text-cyan-300 transition-colors block">
-                      {{ platform.meta.title }}
-                    </span>
-                    <span class="text-xs font-mono text-slate-400 truncate block">
-                      @{{ platform.userName }}
-                    </span>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-2">
-                  <span v-if="platform.rating" class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs font-semibold">
-                    {{ platform.rating }} Rating
-                  </span>
-                  <svg class="w-4 h-4 text-slate-500 group-hover:text-cyan-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- Solved Count & Details -->
-              <div class="flex items-baseline justify-between pt-1 mb-2">
-                <div>
-                  <span class="text-2xl font-bold font-space text-white block">
-                    {{ platform.totalSolved }}
-                  </span>
-                  <span class="text-[11px] font-mono uppercase text-slate-400">
-                    Problems Solved
-                  </span>
-                </div>
-
-                <div class="text-right">
-                  <div v-if="platform.rank" class="text-xs font-mono text-slate-400">
-                    Global Rank: {{ platform.rank }}
-                  </div>
-                  <div v-else class="text-xs font-mono text-emerald-400">
-                    Top Collegiate Solver
-                  </div>
-                </div>
-              </div>
-
-              <!-- Difficulty Progress Bar for Primary Cards -->
-              <div v-if="platform.easy || platform.medium || platform.hard" class="pt-2 border-t border-white/5">
-                <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex gap-0.5">
-                  <div 
-                    class="bg-emerald-400 h-full rounded-l-full" 
-                    :style="{ width: `${(platform.easy / platform.totalSolved) * 100}%` }"
-                    :title="`Easy: ${platform.easy}`"
-                  ></div>
-                  <div 
-                    class="bg-amber-400 h-full" 
-                    :style="{ width: `${(platform.medium / platform.totalSolved) * 100}%` }"
-                    :title="`Medium: ${platform.medium}`"
-                  ></div>
-                  <div 
-                    class="bg-rose-400 h-full rounded-r-full" 
-                    :style="{ width: `${(platform.hard / platform.totalSolved) * 100}%` }"
-                    :title="`Hard: ${platform.hard}`"
-                  ></div>
-                </div>
-                <div class="flex justify-between items-center text-[10px] font-mono text-slate-400 mt-2">
-                  <span class="text-emerald-400">Easy: {{ platform.easy }}</span>
-                  <span class="text-amber-400">Medium: {{ platform.medium }}</span>
-                  <span class="text-rose-400">Hard: {{ platform.hard }}</span>
-                </div>
-              </div>
-            </a>
-          </div>
-
-          <!-- Second Row: 4 Cards (CodeChef, Codeforces, Coding Ninjas, HackerRank) Full Width -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <a
-              v-for="platform in secondaryPlatforms"
-              :key="platform.name"
-              :href="platform.meta.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group block p-4 rounded-2xl bg-slate-900/70 border border-white/5 hover:border-white/20 transition-all duration-200 hover:-translate-y-0.5"
-            >
-              <div class="flex items-center justify-between mb-3">
-                <div class="flex items-center gap-2.5">
-                  <div 
-                    class="w-8 h-8 rounded-lg flex items-center justify-center p-1.5 border"
-                    :style="{ backgroundColor: platform.meta.bg, borderColor: platform.meta.border }"
-                  >
-                    <img 
-                      :src="platform.meta.icon" 
-                      :alt="platform.meta.title" 
-                      class="w-full h-full object-contain filter invert opacity-90"
-                      @error="(e) => e.target.style.display = 'none'"
-                    />
-                  </div>
-                  <div>
-                    <span class="text-xs font-bold text-white group-hover:text-cyan-300 transition-colors block">
-                      {{ platform.meta.title }}
-                    </span>
-                    <span class="text-[10px] font-mono text-slate-400 truncate block max-w-[110px]">
-                      @{{ platform.userName }}
-                    </span>
-                  </div>
-                </div>
-
-                <svg class="w-3.5 h-3.5 text-slate-500 group-hover:text-cyan-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                </svg>
-              </div>
-
-              <!-- Solved Count & Details -->
-              <div class="flex items-baseline justify-between pt-1">
-                <div>
-                  <span class="text-xl font-bold font-space text-white block">
-                    {{ platform.totalSolved }}
-                  </span>
-                  <span class="text-[10px] font-mono uppercase text-slate-400">
-                    Solved
-                  </span>
-                </div>
-
-                <div class="text-right">
-                  <div v-if="platform.rating" class="text-xs font-bold text-amber-300 font-mono">
-                    {{ platform.rating }} <span class="text-[9px] text-slate-400 font-normal">Rating</span>
-                  </div>
-                  <div v-else-if="platform.userLevelName" class="text-xs font-semibold text-cyan-300 font-mono">
-                    {{ platform.userLevelName }}
-                  </div>
-                  <div v-else-if="platform.rank" class="text-[11px] font-mono text-slate-400">
-                    {{ platform.rank }}
-                  </div>
-                  <div v-else class="text-[11px] font-mono text-emerald-400">
-                    Active Solver
-                  </div>
-                </div>
-              </div>
-
-              <!-- Progress bar for platforms with category data -->
-              <div v-if="platform.easy || platform.medium || platform.hard" class="mt-3 pt-2 border-t border-white/5">
-                <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden flex gap-0.5">
-                  <div 
-                    class="bg-emerald-400 h-full rounded-l-full" 
-                    :style="{ width: `${(platform.easy / platform.totalSolved) * 100}%` }"
-                  ></div>
-                  <div 
-                    class="bg-amber-400 h-full" 
-                    :style="{ width: `${(platform.medium / platform.totalSolved) * 100}%` }"
-                  ></div>
-                  <div 
-                    class="bg-rose-400 h-full rounded-r-full" 
-                    :style="{ width: `${(platform.hard / platform.totalSolved) * 100}%` }"
-                  ></div>
-                </div>
-                <div class="flex justify-between items-center text-[9px] font-mono text-slate-400 mt-1.5">
-                  <span class="text-emerald-400">E: {{ platform.easy }}</span>
-                  <span class="text-amber-400">M: {{ platform.medium }}</span>
-                  <span class="text-rose-400">H: {{ platform.hard }}</span>
-                </div>
-              </div>
-            </a>
-          </div>
-        </div>
+          <CodingHistory v-else />
+        </section>
+        <p v-if="codolioStats.publishedOn" class="mt-4 text-xs text-slate-400">
+          Stats published {{ formatDate(codolioStats.publishedOn) }}<span v-if="codolioStats.pendingCounts"> · Solved count change awaiting confirmation</span>
+        </p>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 </template>
-
-<style scoped>
-/* Scrollbar moved to child component */
-</style>
 

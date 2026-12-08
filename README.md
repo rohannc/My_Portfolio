@@ -3,142 +3,71 @@
 [![GitHub stars](https://img.shields.io/github/stars/rohannc/My_Portfolio?style=social)](https://github.com/rohannc/My_Portfolio/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/rohannc/My_Portfolio?style=social)](https://github.com/rohannc/My_Portfolio/network/members)
 [![GitHub issues](https://img.shields.io/github/issues/rohannc/My_Portfolio)](https://github.com/rohannc/My_Portfolio/issues)
-[![GitHub license](https://img.shields.io/github/license/rohannc/My_Portfolio)](https://github.com/rohannc/My_Portfolio/blob/main/LICENSE)
 
-## 📋 Overview
+I’m a Software Engineer at Visa and a Master of Computer Applications graduate from Jadavpur University. This portfolio brings together my engineering projects, professional experience, academic background, and competitive programming activity. It’s built with Vue 3, Vite 6, and Tailwind CSS 4.
 
-Welcome to my software engineering portfolio! Built with **Vue.js 3**, **Vite 6**, and **Tailwind CSS v4**, this application showcases my professional engineering background as a **Software Engineer at Visa**, academic credentials (**Master of Computer Applications from Jadavpur University**), autonomous agentic systems (**LangGraph**, **Model Context Protocol**), competitive programming achievements (1,700+ solved problems, WBJECA Rank 17), and deep learning forensic architectures.
+## Portfolio features
 
----
+- **Competitive Profiles** shows solved counts, Codolio rank, and platform ratings. The **Platforms**, **Contests & trends**, and **Skill radar** views cover linked profiles, contest history and placement charts, topic breakdowns, and weekly solved-count snapshots.
+- **Coding activity** includes a rolling 365-day heatmap with separate views for GitHub contributions and coding submissions, plus a 30-day summary. The badges gallery can be filtered by platform and earned year.
+- **Interactive architecture blueprints** trace four systems through their stages and technologies. They cover an agentic CI/CD pipeline, a distributed event-driven platform, a deepfake forensic verification engine, and an algorithmic optimization pipeline.
+- **Featured projects** include a deepfake image detection system that combines Error Level Analysis with a PyTorch CNN. The project showcase includes a gallery, architecture details, and a demo link.
+- **Developer terminal** supports command history, autocomplete, and commands such as `help`, `projects`, and `stats`. Open it from the navigation or footer, type `sudo` on the page, or press <kbd>Ctrl</kbd> + <kbd>`</kbd>.
+- **Theme customization** includes light and dark modes and an adjustable accent color. The site uses Outfit for headings, Plus Jakarta Sans for body text, Space Grotesk for selected metrics, and JetBrains Mono for the terminal.
 
-## ✨ Key Features & Architectural Highlights
+## Run locally
 
-- **⚡ Interactive Architecture Blueprints (`SkillArchitectureBlueprint.vue`)**:
-  - Replaces traditional static skill bars with an interactive engineering blueprint console.
-  - Showcases 4 real-world architectures aligned with my profile:
-    1. **Agentic CI/CD Pipeline**: LangGraph orchestration, Model Context Protocol (MCP), Python Asyncio, and automated vulnerability remediation with Human-in-the-Loop review gates.
-    2. **High-Throughput Distributed Platform**: Spring Boot 3, Apache Kafka event streaming, Vert.x reactive microservices, and Docker containerization.
-    3. **DeepFake Forensic Verification Engine**: Error Level Analysis (ELA), PyTorch CNNs, OpenCV manipulation heatmaps, and Streamlit inference.
-    4. **Algorithmic Optimization & DSA Engine**: C++ high-performance data structures, graph theory, state-space pruning, and competitive complexity reduction.
-  - Interactive stage inspector with prominent technology icons, flow direction indicators, and theme-synchronized radar beacons.
-
-- **💻 Interactive Developer Terminal (`TerminalOverlay.vue` — RohanOS v2.4)**:
-  - Accessible via `Ctrl + \``, typing `sudo`, or clicking terminal badges in the Navbar and Footer.
-  - **Syntax Keyword Highlighting**: Automatically formats keywords (<span style="color:#60a5fa">Visa</span>, Autonomous AI Agents, LangGraph, Python, Spring Boot, etc.) with custom cyber-styling.
-  - **Cadence-Paced Streamer**: Emulates high-speed terminal stdout streaming at a balanced medium pace (70–110ms) with phosphor blur-to-focus fade transitions.
-  - **Frame-Locked Auto-Scroll**: Pinned scroll tracking with zero rubber-banding, jitter, or layout shift.
-  - **Developer Shell Experience**: Command history navigation (`↑` / `↓`), `Tab` autocomplete, clickable quick command pills, and rich HUD telemetry grids.
-  - **Supported Commands**: `help`, `whoareyou`, `experience`, `skills`, `projects`, `stats`, `resume`, `contact`, `clear`, `sudo`, `exit`.
-
-- **🎨 Custom Zero-Lag Glassmorphic Tooltips**:
-  - Pure CSS glass badges (`[data-tooltip]`) replacing clunky browser-native yellow popups.
-  - Zero hover delay with directional awareness (`top`, `bottom`, `left`, `right`) and dynamic light/dark mode adaptation.
-
-- **👤 Fluid Cinematic Avatar Interaction (`AboutMe.vue`)**:
-  - 1200ms cubic-bezier deceleration curve (`cubic-bezier(0.16, 1, 0.3, 1)`) with facial focal anchoring (`transform-origin: center 25%`) and GPU 3D sub-pixel compositing for an ultra-smooth, jitter-free hover zoom.
-
-- **🚀 Featured Engineering Architecture Showcase (`Project.vue`)**:
-  - Production **DeepFake Image Detection System** combining classical Error Level Analysis (ELA) with deep convolutional neural networks (92.8% validation accuracy).
-  - Multi-slide interactive Swiper.js gallery, architecture breakdowns, research team credits, and live Streamlit app links.
-  - Codebase retains the full multi-tenant schema and data model for the upcoming **Khoj Healthcare Management Platform** (`portfolioData.js`).
-
-- **📊 Live Competitive Programming Telemetry**:
-  - Automated GitHub Actions workflows fetching live Codolio stats, streaks (700+ active days, 287-day max streak), problem distribution (LeetCode: 880, GFG: 671, CodeChef: 74, Codeforces: 36), and contest ratings.
-
-- **🔍 Search Engine Optimization & Google Knowledge Graph**:
-  - Standard Schema.org JSON-LD structured data (`Person` / `SoftwareEngineer`).
-  - Production-ready Open Graph and Twitter Card preview assets (`public/portfolio-preview.jpg`).
-
-- **🎨 Executive Theme Customizer**:
-  - Dynamic HSL accent hue customization and persisted light/dark mode with comprehensive contrast overrides.
-
----
-
-## 🛠️ Technologies & Tools
-
-- **Frontend Core**: Vue.js 3 (Composition API / `<script setup>`), Vite 6
-- **Styling & Design System**: Tailwind CSS v4, Custom CSS Glassmorphism & Micro-animations
-- **Interactive UI**: Swiper.js, AOS (Animate on Scroll), Vue3 Toastify
-- **Form Services**: EmailJS (`@emailjs/browser`)
-- **Automation CI/CD**: GitHub Actions workflows for automated Codolio stats and badge synchronization
-- **Typography Stack**: Outfit, Plus Jakarta Sans, Space Grotesk & JetBrains Mono
-
----
-
-## 📂 Project Structure
-
-```
-My_Portfolio/
-├── .github/
-│   └── workflows/              # GitHub Actions for automated stats & badge updates
-├── public/
-│   ├── portfolio-preview.jpg   # Social preview banner for OpenGraph & Twitter
-│   └── vite.svg
-├── src/
-│   ├── assets/                 # WebP screenshots, avatars & optimized media
-│   ├── components/             # Modular Vue 3 components
-│   │   ├── AboutMe.vue         # Hero section, identity dossier & fluid avatar
-│   │   ├── Achievements.vue     # Honors, collegiate competitions & WBJECA Rank 17
-│   │   ├── ActivityHeatmapGrid.vue # GitHub & Codolio activity heatmaps
-│   │   ├── CommandPalette.vue  # Quick command palette modal
-│   │   ├── ContactMe.vue       # Direct contact channels & EmailJS form
-│   │   ├── DsaSkillRadarChart.vue # Competitive DSA topic proficiency radar
-│   │   ├── Education.vue       # Academic journey at Jadavpur University
-│   │   ├── Experience.vue      # Software Engineer career at Visa
-│   │   ├── Footer.vue          # Terminal launcher & back-to-top controls
-│   │   ├── GitHubHeatmap.vue   # GitHub activity widget
-│   │   ├── NavbarCustomized.vue # Glass navbar with section tracking & CLI trigger
-│   │   ├── Project.vue         # Featured DeepFake forensic architecture & gallery
-│   │   ├── ScrollToTop.vue     # Smart viewport-aware floating scroll button
-│   │   ├── SkillArchitectureBlueprint.vue # Interactive 4-pipeline blueprint console
-│   │   ├── Skills.vue          # Categorized engineering stack
-│   │   ├── TerminalOverlay.vue # Interactive RohanOS developer terminal
-│   │   └── ThemeCustomizer.vue # Color hue & light/dark mode switcher
-│   ├── data/
-│   │   ├── codolioBadges.json  # Auto-synced Codolio badges
-│   │   ├── codolioStats.json   # Auto-synced competitive metrics
-│   │   └── portfolioData.js    # Centralized portfolio content & dataset
-│   ├── App.vue                 # Root component with lazy-loaded overlays
-│   ├── main.js                 # Application bootstrap
-│   └── style.css               # Tailwind v4 theme, custom tooltips & animations
-├── index.html                  # HTML5 entry with JSON-LD schema & font preconnects
-├── package.json                # Project dependencies & scripts
-├── vite.config.js              # Vite configuration
-└── README.md                   # Repository documentation
-```
-
----
-
-## 🚀 Local Development Setup
-
-To run this portfolio locally on your machine:
+Use Node.js 24 and npm.
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/rohannc/My_Portfolio.git
-
-# 2. Navigate to project root
 cd My_Portfolio
-
-# 3. Install dependencies
-npm install
-
-# 4. Start local development server
+npm ci
 npm run dev
-
-# 5. Build for production
-npm run build
 ```
 
----
+Open the URL printed by Vite. The site loads the JSON snapshots included in the repository.
 
-## 📬 Contact & Connect
+For local contact form testing, copy [`.env.example`](.env.example) to `.env` and supply your EmailJS public key, service ID, and template ID. Restart Vite after changing the environment.
 
-- **Email**: [chakrabortyrohan.abc01@gmail.com](mailto:chakrabortyrohan.abc01@gmail.com)
-- **LinkedIn**: [rohanchakraborty0108](https://www.linkedin.com/in/rohanchakraborty0108/)
-- **GitHub**: [rohannc](https://github.com/rohannc)
-- **Codolio**: [Rohann](https://codolio.com/profile/Rohann)
+```bash
+npm run build
+npm run preview
+```
 
----
+## Portfolio data sync
 
-⭐️ Maintained with precision by [Rohan Chakraborty](https://github.com/rohannc)
+Run `npm run sync-portfolio` to refresh all datasets locally. The command updates the JSON files in `src/data`. Individual refreshes are available through `npm run scrape`, `npm run scrape-heatmap`, and `npm run scrape-badges`.
+
+The [Sync portfolio data workflow](.github/workflows/update-stats.yml) is scheduled daily at 00:00 UTC (05:30 IST) and can also be run from the Actions tab. It fetches the Codolio profile once, looks up the Codolio leaderboard rank, and retrieves the public GitHub contribution calendar. It tries GitHub GraphQL when a token is available and falls back to the public contribution calendar. The optional `PORTFOLIO_GITHUB_TOKEN` Actions secret takes precedence over the workflow token for GraphQL.
+
+| Dataset | What it supplies |
+| --- | --- |
+| [`codolioStats.json`](src/data/codolioStats.json) | Solved counts, rank, streaks, platform metrics, contest results, and topic counts |
+| [`heatmapStats.json`](src/data/heatmapStats.json) | Daily GitHub contributions and coding submissions across the rolling 365-day window |
+| [`codolioBadges.json`](src/data/codolioBadges.json) | Badge names, icons, platforms, and earned dates where available |
+| [`solvedHistory.json`](src/data/solvedHistory.json) | Weekly solved-count snapshots collected by this repository |
+
+Valid corrections can raise or lower a saved solved count. By default, a change of 100 or more on one platform is held until a subsequent sync reports the same count. Set `CODOLIO_SOLVED_JUMP_THRESHOLD` to adjust the threshold. To accept a verified correction immediately, use the workflow’s **Accept a verified large solved-count correction** input or run:
+
+```bash
+npm run sync-portfolio -- --accept-large-changes
+```
+
+When a source fails, the sync retains the last available data for that source and can still publish valid updates from other sources. The Actions run summary records source failures, held corrections, and changed datasets. Refreshes use the latest data available from Codolio at the time of the request. The stats publication date describes the portfolio snapshot.
+
+## Project layout
+
+| Path | Role |
+| --- | --- |
+| [`src/App.vue`](src/App.vue) | Main portfolio layout |
+| [`src/components/`](src/components/) | Vue sections, charts, and interactive controls |
+| [`src/data/portfolioData.js`](src/data/portfolioData.js) | Profile, project, and achievement content |
+| [`scripts/sync-portfolio.js`](scripts/sync-portfolio.js) | Fetches, validates, and writes the generated datasets |
+| [`src/style.css`](src/style.css) | Shared typography, theme, and interaction styles |
+| [`index.html`](index.html) | Page metadata and Schema.org structured data |
+
+## Contact
+
+- Email [chakrabortyrohan.abc01@gmail.com](mailto:chakrabortyrohan.abc01@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/rohanchakraborty0108/) · [GitHub](https://github.com/rohannc) · [Codolio](https://codolio.com/profile/Rohann)
