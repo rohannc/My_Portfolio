@@ -1,6 +1,8 @@
 <script setup>
 import { ref, onMounted, onUnmounted, nextTick } from 'vue';
 import { personalInfo, featuredProject, codolioStats } from '../data/portfolioData.js';
+import { formatNumber, platformLabel } from '../data/activityFormat.js';
+import { prefersReducedMotion, trapDialogTab } from '../interaction.js';
 
 const isOpen = ref(false);
 const inputCommand = ref('');
@@ -15,7 +17,7 @@ const initialBanner = {
 const output = ref([initialBanner]);
 const terminalInput = ref(null);
 const terminalBody = ref(null);
-const bottomAnchor = ref(null);
+const terminalDialog = ref(null);
 
 // Command history
 const history = ref([]);
@@ -31,11 +33,9 @@ const availableCommands = [
 ];
 
 const handleGlobalKeydown = (e) => {
-  if (e.key === 'Escape' && isOpen.value) {
-    e.preventDefault();
-    toggleTerminal();
-    return;
-  }
+  if (e.defaultPrevented || e.isComposing) return;
+  if (!isOpen.value && document.querySelector('dialog[open]')) return;
+  if (!isOpen.value && e.target?.closest?.('input, textarea, select, [contenteditable], [role="textbox"]')) return;
 
   if (e.ctrlKey && e.key === '`') {
     e.preventDefault();
@@ -64,19 +64,21 @@ const toggleTerminal = () => {
     document.documentElement.style.overflow = 'hidden';
     document.body.style.overflow = 'hidden';
     nextTick(() => {
-      terminalInput.value?.focus();
+      if (!isOpen.value || !terminalDialog.value) return;
+      if (!terminalDialog.value.open) terminalDialog.value.showModal();
+      terminalInput.value?.focus({ preventScroll: true });
       scrollToBottom();
     });
   } else {
+    terminalDialog.value?.close();
+    cancelStream = true;
     document.documentElement.style.overflow = '';
     document.body.style.overflow = '';
   }
 };
 
 const scrollToBottom = () => {
-  if (bottomAnchor.value) {
-    bottomAnchor.value.scrollIntoView({ block: 'end' });
-  } else if (terminalBody.value) {
+  if (terminalBody.value) {
     terminalBody.value.scrollTop = terminalBody.value.scrollHeight;
   }
 };
@@ -126,7 +128,7 @@ const streamLines = async (lines) => {
     else if (item.type === 'bullet' || item.type === 'project-card') lineDelay = 95;
     else if (item.type === 'stat-grid' || item.type === 'error-banner') lineDelay = 110;
     
-    await new Promise(r => setTimeout(r, lineDelay));
+    if (!prefersReducedMotion()) await new Promise(r => setTimeout(r, lineDelay));
   }
 
   isStreaming.value = false;
@@ -180,7 +182,7 @@ const executeCommand = async (customCmd = null) => {
         { type: 'kv', label: 'Education', value: 'Master of Computer Applications, Jadavpur University' },
         { type: 'kv', label: 'State Rank', value: 'WBJECA 2024 — General Merit Rank 17' },
         { type: 'kv', label: 'Focus', value: 'Autonomous AI Agents (LangGraph, MCP), Enterprise DevSecOps, Distributed Systems' },
-        { type: 'bullet', text: `Passionate competitive programmer with ${codolioStats.totalSolved.toLocaleString()} problems solved across global platforms.` }
+        { type: 'bullet', text: `Passionate competitive programmer with ${formatNumber(codolioStats.totalSolved)} problems solved across global platforms.` }
       ];
       break;
 
@@ -231,13 +233,16 @@ const executeCommand = async (customCmd = null) => {
         { 
           type: 'stat-grid', 
           items: [
-            { label: 'Total Problems', value: codolioStats.totalSolved ?? '—' },
+            { label: 'Total Problems', value: formatNumber(codolioStats.totalSolved) },
             { label: 'State Rank', value: 'WBJECA Rank 17' },
             { label: 'Max Streak', value: `${codolioStats.maxStreak ?? '—'} Days` },
             { label: 'Contests', value: `${codolioStats.contestsAttended ?? '—'} Attended` }
           ]
         },
-        { type: 'bullet', text: 'Platform Distribution: LeetCode (880) • GeeksforGeeks (671) • CodeChef (74) • Codeforces (36)' },
+        { type: 'bullet', text: 'Platform Distribution: ' + codolioStats.platforms
+          .filter(platform => platform.totalSolved > 0)
+          .map(platform => `${platformLabel(platform.name)} (${formatNumber(platform.totalSolved)})`)
+          .join(' • ') },
         { type: 'bullet', text: 'Collegiate Milestones: 9+ Hackathons and Collegiate Competitive Coding Championships won.' }
       ];
       break;
@@ -319,12 +324,12 @@ const handleInputKeydown = (e) => {
     return;
   }
 
-  if (e.key === 'Tab') {
-    e.preventDefault();
+  if (e.key === 'Tab' && !e.shiftKey) {
     const current = inputCommand.value.trim().toLowerCase();
     if (!current) return;
     const match = availableCommands.find(c => c.startsWith(current));
-    if (match) {
+    if (match && match !== current) {
+      e.preventDefault();
       inputCommand.value = match;
     }
   }
@@ -348,17 +353,21 @@ onMounted(() => {
 onUnmounted(() => {
   window.removeEventListener('keydown', handleGlobalKeydown);
   window.removeEventListener('open-terminal', handleOpenTerminalEvent);
+  clearTimeout(comboTimeout);
+  if (isOpen.value) toggleTerminal();
 });
 </script>
 
 <template>
   <Transition name="terminal-modal">
-    <div 
+    <dialog
       v-if="isOpen" 
-      class="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 md:p-8 bg-slate-950/75 backdrop-blur-md" 
-      role="dialog"
-      aria-modal="true"
+      ref="terminalDialog"
+      class="fixed inset-0 m-0 flex h-dvh w-full max-h-none max-w-none items-center justify-center bg-slate-950/75 p-3 text-slate-100 backdrop:bg-transparent backdrop-blur-md sm:p-6 md:p-8"
+      aria-label="Interactive terminal"
+      @cancel.prevent="toggleTerminal"
       @click.self="toggleTerminal"
+      @keydown="trapDialogTab"
     >
       <div class="terminal-window w-full max-w-3xl bg-slate-950/95 backdrop-blur-2xl border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col font-mono text-[13px] sm:text-[14px] ring-1 ring-cyan-500/20">
         <!-- Title Bar -->
@@ -563,17 +572,18 @@ onUnmounted(() => {
           </div>
           
           <!-- Active Input Line -->
-          <div class="flex items-center pt-2">
+          <div class="terminal-command-line flex items-center pt-2">
             <span class="text-cyan-400 font-bold mr-1">rohanOS</span>
             <span class="text-slate-600">:</span>
             <span class="text-indigo-400 font-semibold mr-1">~</span>
-            <span class="text-emerald-400 font-bold mr-2.5">$</span>
+            <span class="terminal-prompt text-emerald-400 font-bold mr-2.5">$</span>
             <input 
               ref="terminalInput"
               v-model="inputCommand"
               @keydown="handleInputKeydown"
               type="text" 
-              class="flex-1 bg-transparent border-none outline-none text-slate-100 caret-cyan-400 font-mono tracking-wide text-xs sm:text-[14px]"
+              aria-label="Terminal command"
+              class="terminal-command min-w-0 flex-1 appearance-none bg-transparent border-none text-slate-100 caret-cyan-400 font-mono tracking-wide text-xs sm:text-[14px]"
               spellcheck="false"
               autocomplete="off"
               placeholder="Type a command (try 'help')..."
@@ -583,15 +593,22 @@ onUnmounted(() => {
             </span>
           </div>
 
-          <!-- Bottom scroll anchor ensuring frame-perfect alignment -->
-          <div ref="bottomAnchor" class="h-1.5 w-full pointer-events-none"></div>
         </div>
       </div>
-    </div>
+    </dialog>
   </Transition>
 </template>
 
 <style scoped>
+.terminal-command:focus {
+  outline: none;
+}
+
+.terminal-command-line:focus-within .terminal-prompt {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* Ensure instant scroll tracking during streaming */
 .terminal-scroll-area {
   scroll-behavior: auto !important;

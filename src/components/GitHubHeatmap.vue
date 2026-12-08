@@ -2,7 +2,7 @@
 import { ref } from 'vue';
 import codolioStats from '../data/codolioStats.json';
 import CodingHistory from './CodingHistory.vue';
-import { formatDate } from '../data/activityFormat.js';
+import { formatDate, formatNumber as metric } from '../data/activityFormat.js';
 import ActivityHeatmapGrid from './ActivityHeatmapGrid.vue';
 import DsaSkillRadarChart from './DsaSkillRadarChart.vue';
 
@@ -80,7 +80,6 @@ const difficulty = [
   { key: 'medium', label: 'Medium', color: 'text-amber-300' },
   { key: 'hard', label: 'Hard', color: 'text-rose-300' }
 ];
-const metric = value => value == null ? '—' : Number(value).toLocaleString();
 function profileLink(platform) {
   if (platform.profileUrl) return platform.profileUrl;
   if (platform.name === 'atcoder' && platform.userName) {

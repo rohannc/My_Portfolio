@@ -2,11 +2,13 @@
 import { ref } from "vue";
 import { skillCategories } from "../data/portfolioData.js";
 import SkillArchitectureBlueprint from "./SkillArchitectureBlueprint.vue";
+import { prefersReducedMotion } from "../interaction.js";
 
 const activeView = ref('grid'); // 'grid' | 'blueprint'
 const activeTimers = new WeakMap();
 
 function handleChipEnter(event) {
+  if (prefersReducedMotion()) return;
   const chip = event.currentTarget;
   const container = chip.querySelector(".chip-title-container");
   const text = chip.querySelector(".chip-title-text");
@@ -88,7 +90,7 @@ function handleChipLeave(event) {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header with View Mode Switcher -->
       <div class="flex flex-col items-center max-w-2xl mx-auto mb-10 text-center">
-        <span class="text-xs font-mono font-semibold tracking-wider text-cyan-400 uppercase">Technical Competencies</span>
+        <span class="text-xs font-semibold tracking-wider text-cyan-400 uppercase">Technical Competencies</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5 tracking-tight">
           Skills & Technologies
         </h2>
@@ -175,7 +177,7 @@ function handleChipLeave(event) {
                   {{ category.title }}
                 </h3>
               </div>
-              <span class="text-xs font-mono text-cyan-400/80 bg-cyan-950/40 border border-cyan-500/20 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+              <span class="text-xs text-cyan-400/80 bg-cyan-950/40 border border-cyan-500/20 px-2.5 py-0.5 rounded-full whitespace-nowrap">
                 {{ category.skills.length }} {{ category.title.includes('Coursework') ? 'topics' : category.title.includes('Methodologies') ? 'concepts' : 'technologies' }}
               </span>
             </div>
@@ -210,7 +212,7 @@ function handleChipLeave(event) {
                         {{ skill.name }}
                       </span>
                     </div>
-                    <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950/60 text-cyan-300 border border-cyan-500/20 flex-shrink-0">
+                    <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-950/60 text-cyan-300 border border-cyan-500/20 flex-shrink-0">
                       {{ skill.level }}
                     </span>
                   </div>
@@ -250,7 +252,7 @@ function handleChipLeave(event) {
                       {{ skill.name }}
                     </span>
                   </div>
-                  <span class="text-[10px] font-mono text-slate-400 mt-0.5 truncate">
+                  <span class="text-[10px] text-slate-400 mt-0.5 truncate">
                     {{ skill.level }}
                   </span>
                 </div>

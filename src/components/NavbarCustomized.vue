@@ -76,7 +76,7 @@ const handleNavClick = (event, url) => {
     clearTimeout(scrollTimeout);
 
     // Smooth scroll directly to the element taking scroll-margin-top into account
-    targetElement.scrollIntoView({ behavior: "smooth" });
+    targetElement.scrollIntoView();
 
     // Update browser URL hash without jump
     if (history.pushState) {
@@ -130,8 +130,10 @@ onUnmounted(() => {
       >
         <div class="relative">
           <img
-            src="../assets/ProfileImageCropped.jpg"
+            src="../assets/profile-avatar.webp"
             alt="Rohan Chakraborty"
+            width="40"
+            height="40"
             class="w-10 h-10 rounded-full object-cover ring-2 ring-indigo-500/40 group-hover:ring-cyan-400 transition-all duration-300"
           />
           <span

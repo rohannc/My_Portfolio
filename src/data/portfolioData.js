@@ -1,7 +1,9 @@
 import codolioStats from './codolioStats.json';
 import codolioBadges from './codolioBadges.json';
+import { formatNumber } from './activityFormat.js';
 
 export { codolioStats, codolioBadges };
+export const deepfakeValidationAccuracy = '98.2%';
 
 export const personalInfo = {
   name: "Rohan Chakraborty",
@@ -15,7 +17,7 @@ export const personalInfo = {
   resumeUrl: "https://drive.google.com/file/d/19UzkhTtntELmvFp6c0OTfz8GoNirav87/view?usp=sharing",
   resumeDownloadUrl: "https://drive.google.com/uc?export=download&id=19UzkhTtntELmvFp6c0OTfz8GoNirav87",
   codolioUrl: "https://codolio.com/profile/Rohann",
-  about: `I am a Software Engineer at Visa in Bengaluru, having completed my Master of Computer Applications degree from Jadavpur University. During my journey at Visa, I focused on optimizing the SDLC by engineering Autonomous AI Agents ( Python, LangGraph, MCP ) and building secure, CI/CD pipelines with Human-In-The-Loop to automate vulnerability remediation and accelerate feature delivery. Beyond software engineering, I am deeply passionate about competitive programming, hackathons, and analytical problem-solving with ${codolioStats.totalSolved} DSA problems solved and multiple collegiate championships.`,
+  about: `I am a Software Engineer at Visa in Bengaluru, having completed my Master of Computer Applications degree from Jadavpur University. During my journey at Visa, I focused on optimizing the SDLC by engineering Autonomous AI Agents ( Python, LangGraph, MCP ) and building secure, CI/CD pipelines with Human-In-The-Loop to automate vulnerability remediation and accelerate feature delivery. Beyond software engineering, I am deeply passionate about competitive programming, hackathons, and analytical problem-solving with ${formatNumber(codolioStats.totalSolved)} DSA problems solved and multiple collegiate championships.`,
   stats: [
     { label: "Current Role", value: "Visa", desc: "Software Engineer, Bengaluru" },
     { label: "WBJECA Rank", value: "Rank 17", desc: "State Entrance Exam 2024" },
@@ -185,7 +187,7 @@ export const skillCategories = [
       { name: "Vulnerability Remediation", level: "Enterprise Security", icon: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/sonarqube.svg", invertIcon: true },
       { name: "SDLC Optimization", level: "Pipeline Automation", icon: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/githubactions.svg", invertIcon: true },
       { name: "Error Level Analysis ( ELA )", level: "Forensics", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg" },
-      { name: "Competitive Programming", level: `${codolioStats.totalSolved} DSA Solved`, icon: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/leetcode.svg", invertIcon: true },
+      { name: "Competitive Programming", level: `${formatNumber(codolioStats.totalSolved)} DSA Solved`, icon: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/leetcode.svg", invertIcon: true },
       { name: "Test Driven Development", level: "Software Quality", icon: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/junit5.svg", invertIcon: true },
       { name: "Algorithmic Problem Solving", level: "Logic & Complexity", icon: "https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/geeksforgeeks.svg", invertIcon: true }
     ]
@@ -200,10 +202,10 @@ export const allProjects = [
     icon: "shield",
     category: "AI + Forensic Forefront",
     tagline: "Leveraging AI and Forensic Error Level Analysis ( ELA )",
-    badge: "98% Validation Accuracy",
+    badge: `${deepfakeValidationAccuracy} Validation Accuracy`,
     badgeType: "accuracy",
     summary: "A high-precision forensic platform combining Error Level Analysis (ELA) and deep neural models to spot synthetic and manipulated facial imagery.",
-    description: "The system boasts an accuracy of approximately 98% in identifying manipulated images using dual detection methods: an AI-powered deep learning model trained on a dataset of over 80,000 images, and Error Level Analysis (ELA) as a secondary verification technique. It offers flexible inputs, allowing users to either upload an image directly from their device or submit an image URL for analysis. Privacy and security are ensured, as all uploaded images are processed securely without permanent data storage.",
+    description: `The deep learning model achieved ${deepfakeValidationAccuracy} validation accuracy. The system complements the model, trained on more than 80,000 images, with Error Level Analysis (ELA) for secondary verification. Users can upload an image or submit a URL. Images are processed without permanent storage.`,
     githubUrl: "https://github.com/rohannc/FinalYearProject_DeepFakeImageDetection",
     liveUrl: null,
     apiDocsUrl: null,
@@ -213,21 +215,21 @@ export const allProjects = [
         name: "Rohan Chakraborty",
         role: "Forensic Analysis & ELA",
         subRole: "Frontend Integration & System Lead",
-        avatar: "ProjectIcon1Cropper.jpg",
+        avatar: "project-contributor.webp",
         linkedin: "https://www.linkedin.com/in/rohanchakraborty0108/"
       },
       {
         name: "Adrika Ghosh",
         role: "Frontend Engineering",
         subRole: "UI/UX & Interface Design",
-        avatar: "Adrika.jpeg",
+        avatar: "adrika-contributor.webp",
         linkedin: "https://www.linkedin.com/in/adrika-ghosh-b07a66298/"
       },
       {
         name: "Subhashis Mondal",
         role: "Model Training & Datasets",
         subRole: "Backend Architecture",
-        avatar: "Subhashis.jpeg",
+        avatar: "subhashis-contributor.webp",
         linkedin: "https://www.linkedin.com/in/subhashis360/"
       }
     ],
@@ -250,7 +252,7 @@ export const allProjects = [
       "Real-time processing with an intuitive web interface and clear result visualization"
     ],
     highlights: [
-      { label: "Validation Accuracy", value: "98.2%", icon: "target" },
+      { label: "Validation Accuracy", value: deepfakeValidationAccuracy, icon: "target" },
       { label: "Training Dataset", value: "80,000+ Images", icon: "database" },
       { label: "Forensic Method", value: "Dual (Deep Learning + ELA)", icon: "search" },
       { label: "Data Retention", value: "Zero Storage (Stateless)", icon: "shield" }
@@ -292,7 +294,7 @@ export const allProjects = [
         name: "Rohan Chakraborty",
         role: "Full-Stack Architect",
         subRole: "Spring Boot 3, Vue 3, Security & DevOps",
-        avatar: "ProjectIcon1Cropper.jpg",
+        avatar: "project-contributor.webp",
         linkedin: "https://www.linkedin.com/in/rohanchakraborty0108/"
       }
     ],

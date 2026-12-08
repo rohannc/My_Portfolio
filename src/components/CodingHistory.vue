@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import stats from '../data/codolioStats.json';
 import history from '../data/solvedHistory.json';
-import { platformLabel, formatDate } from '../data/activityFormat.js';
+import { platformLabel, formatDate, formatNumber } from '../data/activityFormat.js';
 import ProfileDropdown from './ProfileDropdown.vue';
 
 const filter = ref('');
@@ -30,16 +30,19 @@ watch(filter, () => {
 const topics = computed(() => stats.platforms.find(platform => platform.name === topicPlatform.value)?.topics ?? []);
 const activeMetric = computed(() => filter.value === 'leetcode' ? chartMetric.value : 'rank');
 const chartContests = computed(() => filter.value
-  ? filtered.value.filter(contest => contest[activeMetric.value] > 0).slice().reverse()
+  ? filtered.value.filter(contest => contest[activeMetric.value] > 0).reverse()
   : []);
 
 function chartPoints(items, field, lowerIsBetter = false) {
   const values = items.map(item => item[field]);
   const min = Math.min(...values);
   const span = Math.max(...values) - min;
-  return items.map((item, index) => {
+  const firstDate = Date.parse(items[0]?.date);
+  const dateSpan = Date.parse(items.at(-1)?.date) - firstDate;
+  return items.map(item => {
     const ratio = span ? (item[field] - min) / span : 0.5;
-    return { x: 14 + index * 292 / Math.max(items.length - 1, 1), y: 12 + 76 * (lowerIsBetter ? ratio : 1 - ratio), item };
+    const x = dateSpan ? 14 + (Date.parse(item.date) - firstDate) * 292 / dateSpan : 160;
+    return { x, y: 12 + 76 * (lowerIsBetter ? ratio : 1 - ratio), item };
   });
 }
 
@@ -75,7 +78,7 @@ const line = points => points.map(point => `${point.x},${point.y}`).join(' ');
               </p>
             </div>
             <span class="shrink-0 rounded-md bg-cyan-300/10 px-2 py-1 text-xs font-medium tabular-nums text-cyan-200">
-              <span class="sr-only">Rank </span>{{ contest.rank ? '#' + contest.rank.toLocaleString() : '—' }}
+              <span class="sr-only">Rank </span>{{ contest.rank ? '#' + formatNumber(contest.rank) : '—' }}
             </span>
           </li>
         </ol>
@@ -89,10 +92,14 @@ const line = points => points.map(point => `${point.x},${point.y}`).join(' ');
         </div>
         <svg v-if="contestPoints.length > 1" class="mt-3 w-full" viewBox="0 0 320 100" role="img" :aria-label="'Contest ' + activeMetric + ' history'">
           <polyline :points="line(contestPoints)" fill="none" stroke="var(--activity-chart-accent)" stroke-width="2" />
-          <circle v-for="point in contestPoints" :key="point.x" :cx="point.x" :cy="point.y" r="3" fill="var(--activity-chart-accent)">
+          <circle v-for="(point, index) in contestPoints" :key="index" :cx="point.x" :cy="point.y" r="3" fill="var(--activity-chart-accent)">
             <title>{{ point.item.name }} · {{ activeMetric }} {{ point.item[activeMetric] }}</title>
           </circle>
         </svg>
+        <div v-if="contestPoints.length > 1" class="mb-2 flex justify-between gap-2 text-xs text-slate-400">
+          <span>{{ formatDate(chartContests[0].date) }}</span>
+          <span>{{ formatDate(chartContests.at(-1).date) }}</span>
+        </div>
         <p v-if="contestPoints.length < 2" class="mt-3 text-xs text-slate-400">Too few results for a chart.</p>
         <p v-else-if="activeMetric === 'rank'" class="text-xs text-slate-400">Lower ranks are better. Contest sizes may vary.</p>
       </section>
@@ -114,11 +121,11 @@ const line = points => points.map(point => `${point.x},${point.y}`).join(' ');
         <h4 id="solved-trend-title" class="font-semibold text-white">Solved count over time</h4>
         <svg v-if="solvedPoints.length > 1" class="mt-3 w-full" viewBox="0 0 320 100" role="img" aria-label="Weekly solved count history">
           <polyline :points="line(solvedPoints)" fill="none" stroke="var(--activity-chart-accent)" stroke-width="2" />
-          <circle v-for="point in solvedPoints" :key="point.x" :cx="point.x" :cy="point.y" r="3" fill="var(--activity-chart-accent)">
-            <title>{{ formatDate(point.item.date) }} · {{ point.item.totalSolved.toLocaleString() }} solved</title>
+          <circle v-for="point in solvedPoints" :key="point.item.date" :cx="point.x" :cy="point.y" r="3" fill="var(--activity-chart-accent)">
+            <title>{{ formatDate(point.item.date) }} · {{ formatNumber(point.item.totalSolved) }} solved</title>
           </circle>
         </svg>
-        <p class="mt-2 text-sm text-slate-300" v-if="history.length">{{ history.at(-1).totalSolved.toLocaleString() }} solved · {{ formatDate(history.at(-1).date) }}</p>
+        <p class="mt-2 text-sm text-slate-300" v-if="history.length">{{ formatNumber(history.at(-1).totalSolved) }} solved · {{ formatDate(history.at(-1).date) }}</p>
         <p v-if="history.length < 2" class="mt-1 text-xs text-slate-400">The trend will appear after a second weekly snapshot.</p>
       </section>
     </div>

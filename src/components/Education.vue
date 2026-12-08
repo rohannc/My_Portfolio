@@ -34,7 +34,7 @@ const getTierAccent = (idx) => {
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-mono font-semibold tracking-wider text-cyan-400 uppercase">Academic Background</span>
+        <span class="text-xs font-semibold tracking-wider text-cyan-400 uppercase">Academic Background</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5 tracking-tight">
           Education & Credentials
         </h2>
@@ -80,10 +80,10 @@ const getTierAccent = (idx) => {
               </div>
 
               <div>
-                <span class="text-xs font-mono font-semibold uppercase tracking-wider block" :class="idx === 0 ? 'text-cyan-400' : idx === 1 ? 'text-indigo-400' : 'text-purple-400'">
+                <span class="text-xs font-semibold uppercase tracking-wider block" :class="idx === 0 ? 'text-cyan-400' : idx === 1 ? 'text-indigo-400' : 'text-purple-400'">
                   {{ getTierLabel(idx) }}
                 </span>
-                <span class="text-xs text-slate-400 font-mono">
+                <span class="text-xs text-slate-400">
                   {{ item.period }} · {{ item.location }}
                 </span>
               </div>
@@ -91,7 +91,7 @@ const getTierAccent = (idx) => {
 
             <!-- Score Pill -->
             <div class="flex items-center gap-2">
-              <span class="px-3 py-1 rounded-xl font-mono text-xs font-bold border shadow-sm" :class="getTierAccent(idx).badge">
+              <span class="px-3 py-1 rounded-xl text-xs font-bold border shadow-sm" :class="getTierAccent(idx).badge">
                 {{ item.score }}
               </span>
             </div>
@@ -112,14 +112,14 @@ const getTierAccent = (idx) => {
 
           <!-- Relevant Coursework -->
           <div class="pt-4 border-t border-white/5 relative z-10">
-            <span class="text-xs font-mono text-slate-400 uppercase tracking-wider block mb-2.5 font-medium">
+            <span class="text-xs text-slate-400 uppercase tracking-wider block mb-2.5 font-medium">
               Key Academic Modules & Coursework
             </span>
             <div class="flex flex-wrap gap-2">
               <span
                 v-for="course in item.courses"
                 :key="course"
-                class="px-3 py-1 rounded-lg text-xs font-mono bg-slate-900/90 text-slate-300 border border-white/10 hover:border-cyan-500/30 hover:text-white transition-colors"
+                class="px-3 py-1 rounded-lg text-xs bg-slate-900/90 text-slate-300 border border-white/10 hover:border-cyan-500/30 hover:text-white transition-colors"
               >
                 {{ course }}
               </span>

@@ -1,11 +1,7 @@
 <script setup>
-import { reactive, ref } from "vue";
-import { init, send } from "@emailjs/browser";
+import { onUnmounted, reactive, ref } from "vue";
 import { toast } from "vue3-toastify";
 import { personalInfo, socialLinks } from "../data/portfolioData.js";
-
-// Initialize EmailJS with Environment Variables
-init(import.meta.env.VITE_EMAILJS_PUBLIC_KEY);
 
 const form = reactive({
   name: "",
@@ -47,6 +43,7 @@ const startCooldown = (seconds = 30) => {
 };
 
 const handleFormSubmit = async () => {
+  if (isSubmitting.value) return;
   // 1. Silent rejection for automated bot submissions (Honeypot filled)
   if (form.honeypot) {
     console.warn("Spam submission prevented by honeypot.");
@@ -76,6 +73,7 @@ const handleFormSubmit = async () => {
   isSubmitting.value = true;
 
   try {
+    const { send } = await import("@emailjs/browser");
     const names = form.name.trim().split(" ");
     const firstName = names[0] || form.name;
     const lastName = names.slice(1).join(" ") || "";
@@ -90,7 +88,8 @@ const handleFormSubmit = async () => {
         phone: form.subject.trim() || "Portfolio Inquiry",
         company: form.subject.trim() || "General Inquiry",
         message: form.message.trim()
-      }
+      },
+      { publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY }
     );
 
     isSuccess.value = true;
@@ -105,6 +104,11 @@ const handleFormSubmit = async () => {
     isSubmitting.value = false;
   }
 };
+
+onUnmounted(() => {
+  clearTimeout(successTimeout);
+  clearInterval(cooldownInterval);
+});
 </script>
 
 <template>
@@ -112,7 +116,7 @@ const handleFormSubmit = async () => {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="text-xs font-mono font-semibold tracking-wider text-cyan-400 uppercase">Get In Touch</span>
+        <span class="text-xs font-semibold tracking-wider text-cyan-400 uppercase">Get In Touch</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5 tracking-tight">
           Let's Connect & Collaborate
         </h2>
@@ -182,7 +186,7 @@ const handleFormSubmit = async () => {
                       <span class="block text-xs font-semibold text-slate-200 group-hover:text-cyan-300 transition-colors">
                         {{ link.name }}
                       </span>
-                      <span class="block text-[11px] text-slate-400 font-mono">
+                      <span class="block text-[11px] text-slate-400">
                         {{ link.handle }}
                       </span>
                     </div>
@@ -205,7 +209,7 @@ const handleFormSubmit = async () => {
             </p>
 
             <div class="relative">
-            <form :class="{ 'opacity-0 pointer-events-none scale-95': isSuccess, 'opacity-100 scale-100': !isSuccess }" @submit.prevent="handleFormSubmit" class="space-y-4 transition-all duration-500">
+            <form :inert="isSuccess" :class="{ 'opacity-0 pointer-events-none scale-95': isSuccess, 'opacity-100 scale-100': !isSuccess }" @submit.prevent="handleFormSubmit" class="space-y-4 transition-all duration-500">
               <!-- Honeypot anti-spam field (hidden from visual display and screen readers) -->
               <div class="hidden" aria-hidden="true" style="display: none;">
                 <label for="company-verification">Leave this field empty</label>
@@ -220,8 +224,11 @@ const handleFormSubmit = async () => {
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Your Name *</label>
+                  <label for="contact-name" class="block text-sm font-medium text-slate-300 mb-1.5">Your name *</label>
                   <input
+                    id="contact-name"
+                    name="name"
+                    autocomplete="name"
                     v-model="form.name"
                     type="text"
                     required
@@ -231,8 +238,11 @@ const handleFormSubmit = async () => {
                 </div>
 
                 <div>
-                  <label class="block text-xs font-medium text-slate-300 mb-1.5">Email Address *</label>
+                  <label for="contact-email" class="block text-sm font-medium text-slate-300 mb-1.5">Email address *</label>
                   <input
+                    id="contact-email"
+                    name="email"
+                    autocomplete="email"
                     v-model="form.email"
                     type="email"
                     required
@@ -243,8 +253,10 @@ const handleFormSubmit = async () => {
               </div>
 
               <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1.5">Subject / Topic</label>
+                <label for="contact-subject" class="block text-sm font-medium text-slate-300 mb-1.5">Subject / topic</label>
                 <input
+                  id="contact-subject"
+                  name="subject"
                   v-model="form.subject"
                   type="text"
                   placeholder="e.g. Project Collaboration / Opportunity"
@@ -253,8 +265,10 @@ const handleFormSubmit = async () => {
               </div>
 
               <div>
-                <label class="block text-xs font-medium text-slate-300 mb-1.5">Message *</label>
+                <label for="contact-message" class="block text-sm font-medium text-slate-300 mb-1.5">Message *</label>
                 <textarea
+                  id="contact-message"
+                  name="message"
                   v-model="form.message"
                   required
                   rows="4"

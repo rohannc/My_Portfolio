@@ -2,7 +2,9 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 
 import codolioStats from '../data/codolioStats.json';
-const solvedCount = codolioStats.totalSolved.toLocaleString();
+import { formatNumber } from '../data/activityFormat.js';
+import { deepfakeValidationAccuracy } from '../data/portfolioData.js';
+const solvedCount = formatNumber(codolioStats.totalSolved);
 
 // 4 Real-World Pipelines Strictly Grounded in Rohan's Profile & Experience
 const pipelines = [
@@ -247,7 +249,7 @@ const pipelines = [
     colorFrom: 'from-amber-500',
     colorTo: 'to-orange-600',
     accent: '#fbbf24',
-    badge: 'Research Project · 98.2% Accuracy',
+    badge: `Research Project · ${deepfakeValidationAccuracy} Validation Accuracy`,
     summary: 'A high-precision forensic platform combining Error Level Analysis (ELA) and deep convolutional neural models trained on 80,000+ benchmark images to identify manipulated media.',
     stages: [
       {
@@ -311,7 +313,7 @@ const pipelines = [
         role: 'Deep Learning Classification',
         description: 'Processes inputs through deep convolutional neural networks trained on over 80,000 real and fake facial images to detect synthesis patterns.',
         whyChosen: 'Combines deep learned visual features with ELA compression maps for reliable, dual-method detection accuracy.',
-        metric: '98.2% Accuracy',
+        metric: `${deepfakeValidationAccuracy} Accuracy`,
         technologies: [
           { name: 'PyTorch', role: 'Deep Learning Model', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg' },
           { name: 'TensorFlow', role: 'Neural Architectures', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg' },
@@ -345,7 +347,7 @@ const pipelines = [
         role: 'User Result Presentation',
         description: 'Presents detailed verification results and confidence metrics to the user through an intuitive web interface with clear visual feedback.',
         whyChosen: 'Gives users clear, actionable answers on whether media has been altered or remains authentic.',
-        metric: '98.2% Validation',
+        metric: `${deepfakeValidationAccuracy} Validation`,
         technologies: [
           { name: 'HTML5 & CSS3', role: 'Responsive Web UI', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg' },
           { name: 'JavaScript', role: 'Interactive Controls', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg' },

@@ -7,7 +7,7 @@ import { experiences } from "../data/portfolioData.js";
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <span class="text-xs font-mono font-semibold tracking-wider text-cyan-400 uppercase">Career Milestone</span>
+        <span class="text-xs font-semibold tracking-wider text-cyan-400 uppercase">Career Milestone</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5 tracking-tight">
           Work Experience
         </h2>
@@ -82,7 +82,7 @@ import { experiences } from "../data/portfolioData.js";
                   </h3>
                   <!-- Badge -->
                   <span
-                    class="px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-mono font-semibold inline-flex items-center gap-1.5"
+                    class="px-2 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold inline-flex items-center gap-1.5"
                     :class="exp.current
                       ? 'bg-blue-500/15 text-blue-400 border border-blue-500/30'
                       : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'"
@@ -112,7 +112,7 @@ import { experiences } from "../data/portfolioData.js";
 
             <!-- Line 3: Date Period Badge -->
             <div class="self-center sm:self-center">
-              <span class="inline-flex items-center px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-mono font-medium bg-slate-800/90 text-cyan-300 border border-white/5 shadow-sm">
+              <span class="inline-flex items-center px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-medium bg-slate-800/90 text-cyan-300 border border-white/5 shadow-sm">
                 {{ exp.period }}
               </span>
             </div>
@@ -147,7 +147,7 @@ import { experiences } from "../data/portfolioData.js";
 
           <!-- Structured Key Contributions Grid (for Internship) -->
           <div v-if="exp.contributions && exp.contributions.length > 0" class="mb-5 sm:mb-6">
-            <h4 class="text-[11px] sm:text-xs font-mono font-semibold tracking-wider text-slate-400 uppercase mb-2.5 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
+            <h4 class="text-[11px] sm:text-xs font-semibold tracking-wider text-slate-400 uppercase mb-2.5 sm:mb-3 flex items-center gap-1.5 sm:gap-2">
               <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
               </svg>
@@ -183,13 +183,13 @@ import { experiences } from "../data/portfolioData.js";
           <!-- Technologies & Core Tooling -->
           <div class="pt-4 border-t border-white/5">
             <div class="flex items-center justify-between gap-2 mb-3">
-              <div class="flex items-center gap-2 text-[11px] sm:text-xs font-mono font-semibold text-slate-400 uppercase tracking-wider">
+              <div class="flex items-center gap-2 text-[11px] sm:text-xs font-semibold text-slate-400 uppercase tracking-wider">
                 <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
                 </svg>
                 <span>Technologies & Core Tooling</span>
               </div>
-              <span class="text-[10px] sm:text-[11px] font-mono text-slate-500 bg-slate-800/60 px-2 py-0.5 rounded-full border border-white/5">
+              <span class="text-[10px] sm:text-[11px] text-slate-500 bg-slate-800/60 px-2 py-0.5 rounded-full border border-white/5">
                 {{ exp.skills.length }} tools
               </span>
             </div>
@@ -198,7 +198,7 @@ import { experiences } from "../data/portfolioData.js";
               <span
                 v-for="tech in exp.skills"
                 :key="tech"
-                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-mono bg-slate-800/60 text-slate-200 border border-white/5 hover:border-cyan-500/40 hover:text-cyan-300 hover:bg-slate-800 transition-all duration-200 cursor-pointer shadow-sm group/tech"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs bg-slate-800/60 text-slate-200 border border-white/5 hover:border-cyan-500/40 hover:text-cyan-300 hover:bg-slate-800 transition-all duration-200 cursor-pointer shadow-sm group/tech"
               >
                 <span class="w-1.5 h-1.5 rounded-full bg-cyan-400/60 group-hover/tech:bg-cyan-400 group-hover/tech:scale-125 transition-all"></span>
                 {{ tech }}

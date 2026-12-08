@@ -1,13 +1,7 @@
 <script setup>
-import { ref } from "vue";
 import { personalInfo } from "../data/portfolioData.js";
 import codolioStats from "../data/codolioStats.json";
-
-
-
-const openResume = () => {
-  window.open(personalInfo.resumeUrl, "_blank");
-};
+import { formatNumber } from "../data/activityFormat.js";
 
 const downloadResume = () => {
   window.open(personalInfo.resumeDownloadUrl, "_blank");
@@ -19,12 +13,11 @@ const openCodolio = () => {
 </script>
 
 <template>
-  <section id="about" class="scroll-mt-20 relative pt-20 pb-10 sm:pt-32 sm:pb-14 overflow-hidden bg-mesh bg-grid">
+  <section id="about" class="scroll-mt-20 relative pt-24 pb-10 sm:pt-32 sm:pb-14 overflow-hidden bg-mesh bg-grid">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Top Hero Section -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-        <!-- Left: Text & Pitch (order-2 on mobile, order-1 on lg screens) -->
-        <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1">
+        <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
           <!-- Role & Status Pill: Desktop Version (sm: and up) - 100% Identical to original desktop layout -->
           <div class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950/70 border border-indigo-500/30 text-xs mb-4 shadow-sm">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
@@ -35,15 +28,17 @@ const openCodolio = () => {
 
           <!-- Headline -->
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-3">
-            Hi, I'm <span class="hero-name text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400">Rohan Chakraborty</span>
+            <span class="block text-lg font-semibold sm:inline sm:[font-size:inherit] sm:[font-weight:inherit]">Hi, I'm</span>{{ ' ' }}
+            <span class="hero-name block whitespace-nowrap text-[clamp(1.4rem,7.5vw,1.875rem)] text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-300 to-purple-400 sm:inline sm:whitespace-normal sm:[font-size:inherit]">Rohan Chakraborty</span>
           </h1>
 
           <p class="text-base sm:text-lg font-medium text-slate-200 mb-4">
-            Software Engineer at <span class="visa-highlight">Visa</span> in Bengaluru · AI & Agentic Systems
+            Software Engineer at <span class="visa-highlight">Visa</span><span class="hidden sm:inline"> in Bengaluru · AI & Agentic Systems</span>
           </p>
 
           <!-- Bio with Visa experience and competitive background -->
-          <div class="space-y-3 text-slate-400 text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
+          <p class="mb-5 max-w-md text-sm leading-relaxed text-slate-300 lg:hidden">{{ personalInfo.headline }}</p>
+          <div class="hidden lg:block space-y-3 text-slate-400 text-sm sm:text-base leading-relaxed mb-6 max-w-2xl">
             <p>
               I am a Software Engineer at <span class="visa-highlight">Visa</span> in Bengaluru, having completed my <span class="text-cyan-300 font-medium">Master of Computer Applications</span> degree from <span class="text-white font-medium">Jadavpur University</span>.
             </p>
@@ -51,7 +46,7 @@ const openCodolio = () => {
               During my journey at <span class="visa-highlight">Visa</span>, I focused on optimizing the SDLC by engineering <span class="text-cyan-300 font-medium">Autonomous AI Agents</span> ( Python, LangGraph, MCP ) and building secure, <span class="text-indigo-300 font-medium">CI/CD pipelines with Human-In-The-Loop</span> to automate vulnerability remediation and accelerate feature delivery.
             </p>
             <p>
-              Beyond enterprise software, I am deeply passionate about competitive programming, hackathons, and analytical problem-solving — holding <span class="text-amber-300 font-semibold">Rank 17 in WBJECA</span>, over {{ codolioStats.totalSolved }} solved DSA challenges, and multiple collegiate coding championship victories.
+              Beyond enterprise software, I am deeply passionate about competitive programming, hackathons, and analytical problem-solving — holding <span class="text-amber-300 font-semibold">Rank 17 in WBJECA</span>, with {{ formatNumber(codolioStats.totalSolved) }} DSA challenges solved and multiple collegiate coding championship victories.
             </p>
           </div>
 
@@ -91,8 +86,7 @@ const openCodolio = () => {
           </div>
         </div>
 
-        <!-- Right: Modern Full-Box Portrait + Maven pom.xml Dossier (order-1 on mobile, order-2 on lg screens) -->
-        <div class="lg:col-span-5 flex justify-center w-full order-1 lg:order-2">
+        <div class="lg:col-span-5 flex justify-center w-full">
           <div class="relative w-full max-w-md">
             <!-- Ambient Glow Aura -->
             <div class="absolute -inset-2 rounded-3xl bg-gradient-to-r from-indigo-500/20 via-cyan-500/20 to-purple-500/20 blur-2xl"></div>
@@ -103,7 +97,12 @@ const openCodolio = () => {
                 <!-- Square Fitted Image (Slightly Enlarged & Shifted Slightly Left) -->
                 <div class="relative w-32 h-32 sm:w-40 sm:h-40 rounded-2xl overflow-hidden flex-shrink-0 ring-2 ring-indigo-500/50 group-hover:ring-cyan-400/80 shadow-xl group-hover:shadow-cyan-500/20 group bg-slate-950 sm:-ml-1.5 transition-all duration-1000 ease-out isolate">
                   <img
-                    src="../assets/ProfileImage.jpg"
+                    src="../assets/profile-portrait-320.webp"
+                    srcset="../assets/profile-portrait-160.webp 160w, ../assets/profile-portrait-320.webp 320w"
+                    sizes="(min-width: 640px) 160px, 128px"
+                    width="160"
+                    height="160"
+                    decoding="async"
                     alt="Rohan Chakraborty"
                     class="w-full h-full object-cover object-[center_12%] smooth-zoom-avatar"
                   />
@@ -113,10 +112,10 @@ const openCodolio = () => {
                 <!-- Identity info (Without redundant heading, Bengaluru on next line) -->
                 <div class="flex-1 min-w-0 text-center sm:text-left self-center sm:self-start">
                   <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug">{{ personalInfo.name }}</h2>
-                  <p class="text-xs text-indigo-300 font-mono mt-1">
+                  <p class="text-xs text-indigo-300 mt-1">
                     Software Engineer at <span class="visa-highlight">Visa</span>
                   </p>
-                  <p class="text-xs text-slate-400 font-mono mt-0.5">
+                  <p class="text-xs text-slate-400 mt-0.5">
                     Bengaluru
                   </p>
                 </div>
@@ -129,8 +128,8 @@ const openCodolio = () => {
                     🏆
                   </div>
                   <div class="min-w-0">
-                    <span class="block text-[9px] sm:text-[10px] font-mono text-slate-400 uppercase">Entrance Exam</span>
-                    <span class="text-[11px] sm:text-xs font-bold text-amber-300 font-mono truncate block">Rank 17 · WBJECA</span>
+                    <span class="block text-xs text-slate-400">Entrance exam</span>
+                    <span class="block text-xs font-bold text-amber-300">Rank 17 · WBJECA</span>
                   </div>
                 </div>
 
@@ -139,8 +138,8 @@ const openCodolio = () => {
                     ⚡
                   </div>
                   <div class="min-w-0">
-                    <span class="block text-[9px] sm:text-[10px] font-mono text-slate-400 uppercase">Competitive DSA</span>
-                    <span class="text-[11px] sm:text-xs font-bold text-cyan-300 font-mono truncate block">{{ codolioStats.totalSolved }} Solved</span>
+                    <span class="block text-xs text-slate-400">Competitive DSA</span>
+                    <span class="block text-xs font-bold text-cyan-300">{{ formatNumber(codolioStats.totalSolved) }} solved</span>
                   </div>
                 </div>
               </div>
@@ -194,7 +193,7 @@ const openCodolio = () => {
             class="font-space text-2xl sm:text-3xl font-bold tracking-tight block"
             :class="stat.value === 'Visa' ? 'visa-highlight' : 'hero-stat-value text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-indigo-200 to-white'"
           >
-            {{ stat.value }}
+            {{ formatNumber(stat.value) }}
           </span>
           <span class="block text-xs font-outfit font-semibold tracking-wider text-slate-200 uppercase mt-2">
             {{ stat.label }}
@@ -235,7 +234,7 @@ const openCodolio = () => {
             </div>
             <h3 class="text-base font-bold text-white mb-1.5">Computer Vision & Forensics</h3>
             <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              Deep experience in image forensic verification, Error Level Analysis (ELA), and dual-stream CNNs — achieving 99.98% validation accuracy on DeepFake detection benchmarks.
+              Image forensic verification using Error Level Analysis (ELA) and convolutional neural networks to detect manipulated images.
             </p>
           </div>
 
@@ -248,7 +247,7 @@ const openCodolio = () => {
             </div>
             <h3 class="text-base font-bold text-white mb-1.5">Competitive Problem Solving</h3>
             <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-              {{ codolioStats.totalSolved }} solved problems across LeetCode and GeeksforGeeks, Rank 17 in WBJECA 2024, and 9+ contest milestones across regional hackathons and mystery-solving championships.
+              {{ formatNumber(codolioStats.totalSolved) }} solved problems across coding platforms, Rank 17 in WBJECA 2024, and 9+ contest milestones across regional hackathons and mystery-solving championships.
             </p>
           </div>
         </div>

@@ -4,6 +4,11 @@ const labels = {
 };
 
 export const platformLabel = name => labels[name] ?? name;
-export const formatDate = value => new Intl.DateTimeFormat('en-IN', {
+const numberFormatter = new Intl.NumberFormat('en-IN');
+const dateFormatter = new Intl.DateTimeFormat('en-IN', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata'
-}).format(new Date(value));
+});
+export const formatNumber = value => Number.isFinite(value) || (typeof value === 'string' && /^\d+$/.test(value))
+  ? numberFormatter.format(value)
+  : value ?? '—';
+export const formatDate = value => dateFormatter.format(new Date(value));

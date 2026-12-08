@@ -1,20 +1,29 @@
 <script setup>
-import { ref } from "vue";
-import { featuredProjects } from "../data/portfolioData.js";
-import { Swiper, SwiperSlide } from "swiper/vue";
-import { Autoplay, Pagination, Navigation, EffectFade } from "swiper/modules";
+import { onMounted, onUnmounted, ref, shallowRef } from 'vue';
+import { featuredProjects } from '../data/portfolioData.js';
 
-// Swiper styles
-import "swiper/css";
-import "swiper/css/pagination";
-import "swiper/css/navigation";
-import "swiper/css/effect-fade";
+const projectSection = ref(null);
+const gallery = shallowRef(null);
+let observer;
 
-const swiperModules = [Autoplay, Pagination, Navigation, EffectFade];
+onMounted(() => {
+  observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    import('./ProjectGallery.vue')
+      .then(({ default: component }) => { gallery.value = component; })
+      .catch(error => console.error('Project gallery could not load:', error));
+  }, { rootMargin: '320px 0px' });
+  observer.observe(projectSection.value);
+});
 
-const getAssetUrl = (filename) => {
-  return new URL(`../assets/${filename}`, import.meta.url).href;
-};
+onUnmounted(() => observer?.disconnect());
+
+const projectAssets = import.meta.glob(
+  ['../assets/Website*.webp', '../assets/*-contributor.webp', '../assets/khoj-hero.jpg'],
+  { eager: true, query: '?url&no-inline', import: 'default' }
+);
+const getAssetUrl = filename => projectAssets[`../assets/${filename}`];
 
 const openUrl = (url) => {
   if (url) window.open(url, "_blank");
@@ -22,7 +31,7 @@ const openUrl = (url) => {
 </script>
 
 <template>
-  <section id="projects" class="scroll-mt-20 py-12 sm:py-16 relative border-t border-white/5 bg-slate-950/70">
+  <section id="projects" ref="projectSection" class="scroll-mt-20 py-12 sm:py-16 relative border-t border-white/5 bg-slate-950/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Section Header -->
@@ -53,7 +62,7 @@ const openUrl = (url) => {
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 {{ proj.badge }}
               </span>
-              <span class="text-xs font-mono text-slate-400 hidden sm:inline">{{ proj.category }}</span>
+              <span class="text-xs text-slate-400 hidden sm:inline">{{ proj.category }}</span>
             </div>
 
             <!-- Action CTAs -->
@@ -173,32 +182,14 @@ const openUrl = (url) => {
 
               <!-- Swiper Screen -->
               <div class="relative border-x border-b border-white/10 rounded-b-2xl overflow-hidden shadow-2xl bg-slate-900">
-                <swiper
-                  :modules="swiperModules"
-                  :slides-per-view="1"
-                  :space-between="0"
-                  :loop="true"
-                  :autoplay="{ delay: 4000, disableOnInteraction: false }"
-                  :pagination="{ clickable: true }"
-                  :navigation="true"
-                  class="w-full aspect-video"
-                >
-                  <swiper-slide
-                    v-for="(screen, idx) in proj.screenshots"
-                    :key="idx"
-                    class="relative"
-                  >
-                    <img
-                      :src="getAssetUrl(screen.file)"
-                      :alt="screen.caption"
-                      class="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                    <div class="absolute inset-x-0 bottom-0 pt-2 pb-6 px-4 bg-slate-950/90 backdrop-blur-sm border-t border-white/5 text-center text-xs font-mono text-slate-300 z-0">
-                      {{ screen.caption }}
-                    </div>
-                  </swiper-slide>
-                </swiper>
+                <component :is="gallery" v-if="gallery"
+                  :screenshots="proj.screenshots.map(screen => ({ ...screen, src: getAssetUrl(screen.file) }))" />
+                <div v-else :class="proj.screenshots.length > 1 ? 'pb-11' : ''">
+                  <div class="aspect-video">
+                    <img v-if="proj.screenshots.length" :src="getAssetUrl(proj.screenshots[0].file)"
+                      :alt="proj.screenshots[0].caption" class="size-full object-cover" loading="lazy" decoding="async">
+                  </div>
+                </div>
               </div>
 
               <!-- Architecture Flow Strip -->
@@ -216,7 +207,7 @@ const openUrl = (url) => {
                   <span class="text-slate-500">➔</span>
                   <span class="text-indigo-300">ELA Forensics</span>
                   <span class="text-slate-500">➔</span>
-                  <span class="text-emerald-300">98% CNN Classifier</span>
+                  <span class="text-emerald-300">CNN Classifier</span>
                 </template>
               </div>
             </div>
@@ -263,6 +254,10 @@ const openUrl = (url) => {
                   >
                     <img
                       :src="getAssetUrl(member.avatar)"
+                      loading="lazy"
+                      decoding="async"
+                      width="36"
+                      height="36"
                       :alt="member.name"
                       class="w-9 h-9 rounded-full object-cover ring-2 ring-indigo-500/30 group-hover:ring-cyan-400 transition-colors shrink-0"
                     />

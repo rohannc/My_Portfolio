@@ -2,11 +2,14 @@
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue';
 import { personalInfo, featuredProject } from '../data/portfolioData.js';
 import codolioStats from '../data/codolioStats.json';
+import { formatNumber } from '../data/activityFormat.js';
+import { trapDialogTab } from '../interaction.js';
 
 const isOpen = ref(false);
 const searchQuery = ref('');
 const selectedIndex = ref(0);
 const searchInput = ref(null);
+const paletteDialog = ref(null);
 
 // Command / search items with rich searchable keywords
 const actions = [
@@ -26,7 +29,7 @@ const actions = [
   { id: 'act-copy-email', title: `Copy Email: ${personalInfo.email}`, category: 'Actions', keywords: ['email', 'copy', 'mail', 'address'], action: () => copyEmail() },
   { id: 'act-open-github', title: 'Open GitHub Profile (@rohannc)', category: 'Actions', keywords: ['github', 'git', 'profile', 'code', 'repo'], action: () => window.open('https://github.com/rohannc', '_blank') },
   { id: 'act-open-linkedin', title: 'Open LinkedIn Profile', category: 'Actions', keywords: ['linkedin', 'profile', 'connect', 'social'], action: () => window.open('https://www.linkedin.com/in/rohanchakraborty0108/', '_blank') },
-  { id: 'act-open-codolio', title: `Open Codolio Profile (${codolioStats.totalSolved} solved)`, category: 'Actions', keywords: ['codolio', 'dsa', 'profile', 'rating', 'problems'], action: () => window.open(personalInfo.codolioUrl, '_blank') },
+  { id: 'act-open-codolio', title: `Open Codolio Profile (${formatNumber(codolioStats.totalSolved)} solved)`, category: 'Actions', keywords: ['codolio', 'dsa', 'profile', 'rating', 'problems'], action: () => window.open(personalInfo.codolioUrl, '_blank') },
   { id: 'act-deepfake-github', title: 'Open DeepFake Detection Repository', category: 'Actions', keywords: ['deepfake', 'github', 'repo', 'source', 'code'], action: () => window.open(featuredProject.githubUrl, '_blank') },
   { id: 'act-open-terminal', title: 'Open Interactive Terminal (Ctrl + `)', category: 'Actions', keywords: ['terminal', 'cli', 'bash', 'console', 'sudo'], action: () => openTerminal() },
 ];
@@ -45,22 +48,18 @@ const filteredActions = computed(() => {
 });
 
 const navigateTo = (selector) => {
-  isOpen.value = false;
   const el = document.querySelector(selector);
   if (el) {
-    el.scrollIntoView({ behavior: 'smooth' });
+    el.scrollIntoView();
   }
 };
 
 const copyEmail = () => {
-  isOpen.value = false;
   navigator.clipboard?.writeText(personalInfo.email);
 };
 
 const openTerminal = () => {
-  isOpen.value = false;
-  // Trigger keyboard event for terminal
-  window.dispatchEvent(new KeyboardEvent('keydown', { key: '`', ctrlKey: true }));
+  window.dispatchEvent(new CustomEvent('open-terminal'));
 };
 
 const openPalette = () => {
@@ -68,24 +67,28 @@ const openPalette = () => {
   searchQuery.value = '';
   selectedIndex.value = 0;
   nextTick(() => {
-    searchInput.value?.focus();
+    if (!isOpen.value || !paletteDialog.value) return;
+    if (!paletteDialog.value.open) paletteDialog.value.showModal();
+    searchInput.value?.focus({ preventScroll: true });
   });
 };
 
 const closePalette = () => {
+  paletteDialog.value?.close();
   isOpen.value = false;
 };
 
 const handleSelect = (item) => {
   if (item && item.action) {
+    closePalette();
     item.action();
-    isOpen.value = false;
   }
 };
 
 const handleKeydown = (e) => {
   // Global trigger: Ctrl+K or Cmd+K
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    if (!isOpen.value && document.querySelector('dialog[open]')) return;
     e.preventDefault();
     if (isOpen.value) {
       closePalette();
@@ -97,10 +100,7 @@ const handleKeydown = (e) => {
 
   if (!isOpen.value) return;
 
-  if (e.key === 'Escape') {
-    e.preventDefault();
-    closePalette();
-  } else if (e.key === 'ArrowDown') {
+  if (e.key === 'ArrowDown') {
     e.preventDefault();
     if (filteredActions.value.length > 0) {
       selectedIndex.value = (selectedIndex.value + 1) % filteredActions.value.length;
@@ -110,7 +110,7 @@ const handleKeydown = (e) => {
     if (filteredActions.value.length > 0) {
       selectedIndex.value = (selectedIndex.value - 1 + filteredActions.value.length) % filteredActions.value.length;
     }
-  } else if (e.key === 'Enter') {
+  } else if (e.key === 'Enter' && e.target === searchInput.value) {
     e.preventDefault();
     if (filteredActions.value[selectedIndex.value]) {
       handleSelect(filteredActions.value[selectedIndex.value]);
@@ -134,13 +134,14 @@ onUnmounted(() => {
 
 <template>
   <Transition name="palette-fade">
-    <div 
+    <dialog
       v-if="isOpen" 
-      class="fixed inset-0 z-[120] flex items-start justify-center pt-20 sm:pt-28 px-4 bg-slate-950/75 backdrop-blur-md"
-      role="dialog"
-      aria-modal="true"
+      ref="paletteDialog"
+      class="fixed inset-0 m-0 flex h-dvh w-full max-h-none max-w-none items-start justify-center bg-slate-950/75 px-4 pt-20 text-slate-100 backdrop:bg-transparent backdrop-blur-md sm:pt-28"
       aria-label="Command Palette"
+      @cancel.prevent="closePalette"
       @click.self="closePalette"
+      @keydown="trapDialogTab"
     >
       <div class="palette-box w-full max-w-xl bg-slate-900/95 border border-white/10 rounded-2xl shadow-2xl overflow-hidden ring-1 ring-cyan-500/20 flex flex-col font-sans">
         <!-- Search Input Bar -->
@@ -152,11 +153,12 @@ onUnmounted(() => {
             ref="searchInput"
             v-model="searchQuery"
             type="text"
+            aria-label="Search commands"
             placeholder="Type a command or search sections, resume, links..."
             class="w-full bg-transparent border-none outline-none text-white placeholder-slate-400 text-sm font-medium"
             @input="selectedIndex = 0"
           />
-          <kbd class="px-2 py-0.5 rounded text-[10px] font-mono text-slate-400 bg-slate-800 border border-white/10">ESC</kbd>
+          <button type="button" aria-label="Close command palette" class="shrink-0 rounded border border-white/10 bg-slate-800 px-2 py-1 text-xs text-slate-300" @click="closePalette">Close</button>
         </div>
 
         <!-- Results List -->
@@ -211,7 +213,7 @@ onUnmounted(() => {
           <span class="text-cyan-400">Rohan's Portfolio Spotlight</span>
         </div>
       </div>
-    </div>
+    </dialog>
   </Transition>
 </template>
 

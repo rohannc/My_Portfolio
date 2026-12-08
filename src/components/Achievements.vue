@@ -43,7 +43,7 @@ const filteredAchievements = computed(() => {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="text-xs font-mono font-semibold tracking-wider text-cyan-400 uppercase">Competitive Milestones</span>
+        <span class="text-xs font-semibold tracking-wider text-cyan-400 uppercase">Competitive Milestones</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1.5 tracking-tight">
           Honors & Achievements
         </h2>
@@ -82,7 +82,7 @@ const filteredAchievements = computed(() => {
             <div class="flex items-center justify-between gap-2 mb-4">
               <!-- Position Badge -->
               <span
-                class="px-2.5 py-1 rounded-lg text-xs font-semibold font-mono"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold"
                 :class="{
                   'bg-amber-500/10 text-amber-300 border border-amber-500/30': item.badgeType === 'gold',
                   'bg-orange-500/10 text-orange-300 border border-orange-500/30': item.badgeType === 'bronze',
@@ -94,7 +94,7 @@ const filteredAchievements = computed(() => {
                 {{ item.position }}
               </span>
 
-              <span class="text-xs font-mono text-slate-500">
+              <span class="text-xs text-slate-500">
                 {{ item.year }}
               </span>
             </div>

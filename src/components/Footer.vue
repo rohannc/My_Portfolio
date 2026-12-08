@@ -2,7 +2,7 @@
 import { personalInfo } from "../data/portfolioData.js";
 
 const scrollToTop = () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0 });
 };
 
 const openTerminal = () => {
@@ -61,7 +61,7 @@ const openTerminal = () => {
         <!-- Right Column: Copyright Notice (Right Aligned) -->
         <div class="text-center md:text-right">
           <p class="text-xs text-slate-500 font-normal">
-            © 2025 {{ personalInfo.name }}. Designed with precision.
+            © {{ new Date().getFullYear() }} {{ personalInfo.name }}.
           </p>
         </div>
       </div>
