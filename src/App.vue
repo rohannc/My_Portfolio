@@ -31,7 +31,7 @@ if ("scrollRestoration" in history) {
 <template>
   <div class="portfolio-shell min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-cyan-500/20 selection:text-cyan-200">
     <NavbarCustomized @open-palette="handleOpenPalette" />
-    <div id="theme-content" class="flex flex-col flex-grow">
+    <div class="flex flex-col flex-grow">
       <main class="flex-grow">
       <AboutMe />
       <div class="activity-band" data-aos="fade-up">

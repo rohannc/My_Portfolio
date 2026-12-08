@@ -13,7 +13,7 @@ I’m a Software Engineer at Visa and a Master of Computer Applications graduate
 - **Interactive architecture blueprints** trace four systems through their stages and technologies. They cover an agentic CI/CD pipeline, a distributed event-driven platform, a deepfake forensic verification engine, and an algorithmic optimization pipeline.
 - **Featured projects** include a deepfake image detection system that combines Error Level Analysis with a PyTorch CNN. The project showcase includes a gallery, architecture details, and a demo link.
 - **Developer terminal** supports command history, autocomplete, and commands such as `help`, `projects`, and `stats`. Open it from the navigation or footer, type `sudo` on the page, or press <kbd>Ctrl</kbd> + <kbd>`</kbd>.
-- **Theme customization** includes light and dark modes and an adjustable accent color. The site uses Outfit for headings, Plus Jakarta Sans for body text, Space Grotesk for selected metrics, and JetBrains Mono for the terminal.
+- **Light and dark modes** are available from the bottom-left toggle. The site remembers the selected mode and uses Outfit for headings, Plus Jakarta Sans for body text, Space Grotesk for selected metrics, and JetBrains Mono for the terminal.
 
 ## Run locally
 

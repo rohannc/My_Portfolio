@@ -127,8 +127,41 @@ const line = points => points.map(point => `${point.x},${point.y}`).join(' ');
 
 <style scoped>
 .contest-results {
+  --contest-scrollbar-thumb: #368293;
+  --contest-scrollbar-track: #0f172a;
   scrollbar-width: thin;
-  scrollbar-color: #368293 #0f172a;
+  scrollbar-color: var(--contest-scrollbar-thumb) var(--contest-scrollbar-track);
   scrollbar-gutter: stable;
+}
+
+:global(.light-mode .contest-results) {
+  --contest-scrollbar-thumb: #637ba0;
+  --contest-scrollbar-track: #e4e9f6;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  .contest-results {
+    /* Non-auto standard properties override the scrollbar pseudo-elements. */
+    scrollbar-width: auto;
+    scrollbar-color: auto;
+  }
+
+  .contest-results::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .contest-results::-webkit-scrollbar-button {
+    display: none;
+  }
+
+  .contest-results::-webkit-scrollbar-track {
+    border-radius: 9999px;
+    background: var(--contest-scrollbar-track);
+  }
+
+  .contest-results::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: var(--contest-scrollbar-thumb);
+  }
 }
 </style>

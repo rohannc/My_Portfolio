@@ -104,10 +104,6 @@ body {
   backdrop-filter: blur(12px);
 }
 
-.site-navbar .accent-action {
-  filter: hue-rotate(var(--theme-hue, 0deg));
-}
-
 :where(a, button, select, input, textarea, [tabindex="0"]):focus-visible {
   outline: 2px solid var(--ui-focus-color);
   outline-offset: 3px;

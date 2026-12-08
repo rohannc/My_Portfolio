@@ -303,33 +303,47 @@ const handleFormSubmit = async () => {
         </div>
       </div>
 
-      <!-- Lower Enlarged Banner: Same width as upper two rectangles combined! -->
-      <div class="glass-card rounded-2xl p-6 sm:p-7 border border-cyan-500/25 bg-gradient-to-r from-slate-900/95 via-cyan-950/20 to-slate-900/95 shadow-xl">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="flex items-center gap-4 text-center sm:text-left">
-            <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center flex-shrink-0 shadow-sm shadow-cyan-500/20">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-              </svg>
-            </div>
-            <div>
-              <div class="flex items-center gap-2.5 flex-wrap justify-center sm:justify-start">
-                <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Based in Kolkata, India</h3>
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium bg-blue-500/15 text-blue-400 border border-blue-500/30">
-                  <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
-                  Software Engineer at <span class="visa-highlight ml-1">Visa</span>
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                Engineering autonomous AI agents, enterprise developer workflows, and secure SDLC platforms.
-              </p>
-            </div>
+      <section class="contact-location grid items-center gap-4 rounded-2xl border p-5 shadow-sm sm:grid-cols-[1fr_1.4fr] sm:gap-6 sm:p-6 lg:gap-8"
+        aria-labelledby="contact-location">
+        <div class="flex items-center gap-3.5">
+          <div class="contact-location-icon flex size-11 shrink-0 items-center justify-center rounded-xl border text-cyan-300 sm:size-12">
+            <svg aria-hidden="true" class="size-5 sm:size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.657 16.657 13.414 20.9a2 2 0 0 1-2.828 0l-4.243-4.243a8 8 0 1 1 11.314 0Z" />
+              <circle cx="12" cy="11" r="3" />
+            </svg>
           </div>
-
-
+          <h3 id="contact-location" class="scroll-mt-24 text-xl font-semibold text-white sm:text-2xl">Based in Kolkata, India</h3>
         </div>
-      </div>
+        <div class="border-t border-white/10 pt-4 sm:border-s sm:border-t-0 sm:ps-6 sm:pt-0 lg:ps-8">
+          <p class="text-sm font-semibold text-white">Software Engineer at <span class="visa-highlight">Visa</span></p>
+          <p class="mt-1.5 max-w-xl text-sm leading-relaxed text-slate-300">
+            Engineering autonomous AI agents, enterprise developer workflows, and secure SDLC platforms.
+          </p>
+        </div>
+      </section>
     </div>
   </section>
 </template>
+
+<style scoped>
+.contact-location {
+  background: linear-gradient(125deg, #102535, #0d1728 55%, #151d34);
+  border-color: #294255;
+}
+
+.contact-location-icon {
+  background-color: #173448;
+  border-color: #315469;
+}
+
+:global(.light-mode .contact-location) {
+  background: linear-gradient(125deg, #e3f4eb, #f8fbff 56%, #e9effb);
+  border-color: #bdcfcf;
+}
+
+:global(.light-mode .contact-location-icon) {
+  background-color: #d7ede8;
+  border-color: #afcdc7;
+}
+</style>
