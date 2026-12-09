@@ -13,7 +13,6 @@ import Footer from "./components/Footer.vue";
 import ScrollToTop from "./components/ScrollToTop.vue";
 
 // Lazy loaded non-critical overlay components
-const ThemeCustomizer = defineAsyncComponent(() => import("./components/ThemeCustomizer.vue"));
 const TerminalOverlay = defineAsyncComponent(() => import("./components/TerminalOverlay.vue"));
 const CommandPalette = defineAsyncComponent(() => import("./components/CommandPalette.vue"));
 
@@ -58,7 +57,6 @@ if ("scrollRestoration" in history) {
     </main>
     <Footer />
     </div>
-    <ThemeCustomizer />
     <TerminalOverlay />
     <CommandPalette ref="paletteRef" />
     <ScrollToTop />

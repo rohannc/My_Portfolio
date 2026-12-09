@@ -4,10 +4,14 @@ import { computed, ref, onMounted, onUnmounted } from 'vue';
 const pastThreshold = ref(false);
 const footerButtonVisible = ref(false);
 const isVisible = computed(() => pastThreshold.value && !footerButtonVisible.value);
+const desktopViewport = window.matchMedia('(min-width: 64rem)');
+let hero;
 let footerObserver;
 
 const handleScroll = () => {
-  pastThreshold.value = window.scrollY > 400;
+  pastThreshold.value = !desktopViewport.matches && hero
+    ? hero.getBoundingClientRect().bottom <= 0
+    : window.scrollY > 400;
 };
 
 const scrollToTop = () => {
@@ -15,7 +19,9 @@ const scrollToTop = () => {
 };
 
 onMounted(() => {
+  hero = document.getElementById('about');
   window.addEventListener('scroll', handleScroll, { passive: true });
+  window.addEventListener('resize', handleScroll);
   handleScroll();
 
   const footerButton = document.getElementById('footer-back-to-top');
@@ -29,6 +35,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
+  window.removeEventListener('resize', handleScroll);
   footerObserver?.disconnect();
 });
 </script>
@@ -46,7 +53,7 @@ onUnmounted(() => {
       v-if="isVisible"
       @click="scrollToTop"
       type="button"
-      class="floating-back-to-top fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full glass-card bg-slate-900/80 hover:bg-slate-800 text-cyan-300 hover:text-white border border-white/10 hover:border-cyan-500/40 shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 group cursor-pointer"
+      class="floating-back-to-top fixed bottom-[calc(1.375rem+env(safe-area-inset-bottom,0px))] right-[calc(1rem+env(safe-area-inset-right,0px))] z-40 flex size-11 items-center justify-center rounded-full glass-card bg-slate-900/80 text-cyan-300 border border-white/10 shadow-xl transition-all duration-300 hover:scale-110 hover:bg-slate-800 hover:text-white hover:border-cyan-500/40 active:scale-95 group lg:bottom-6 lg:right-6 lg:size-12"
       data-tooltip="Scroll to Top"
       data-tooltip-pos="left"
       aria-label="Scroll to Top"

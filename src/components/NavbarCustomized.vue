@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from "vue";
 import { personalInfo, socialLinks } from "../data/portfolioData.js";
+import ThemeCustomizer from "./ThemeCustomizer.vue";
 
 const navItems = [
   { name: "About", url: "#about" },
@@ -154,7 +155,7 @@ onUnmounted(() => {
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav class="hidden md:flex items-center gap-1 bg-slate-900/60 p-1.5 rounded-full border border-white/5 backdrop-blur-md">
+      <nav class="hidden lg:flex items-center gap-1 bg-slate-900/60 p-1.5 rounded-full border border-white/5 backdrop-blur-md">
         <a
           v-for="item in navItems"
           :key="item.url"
@@ -228,28 +229,30 @@ onUnmounted(() => {
         </button>
       </div>
 
-      <!-- Mobile Menu Toggle Button -->
-      <button
-        @click="isMenuOpen = !isMenuOpen"
-        type="button"
-        class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white bg-slate-900/50 border border-white/5 focus:outline-none cursor-pointer"
-        aria-label="Toggle navigation menu"
-        :aria-expanded="isMenuOpen"
-      >
-        <svg v-if="!isMenuOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg v-else class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+      <div class="relative z-50 flex shrink-0 items-center gap-2 lg:contents">
+        <ThemeCustomizer />
+        <button
+          @click="isMenuOpen = !isMenuOpen"
+          type="button"
+          class="flex size-11 items-center justify-center rounded-lg border border-white/10 bg-slate-900/50 text-slate-300 transition-colors hover:bg-slate-800 hover:text-white lg:hidden"
+          aria-label="Toggle navigation menu"
+          :aria-expanded="isMenuOpen"
+        >
+          <svg v-if="!isMenuOpen" aria-hidden="true" class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg v-else aria-hidden="true" class="size-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Mobile Dropdown Backdrop -->
     <div
       v-if="isMenuOpen"
       @click="isMenuOpen = false"
-      class="md:hidden fixed inset-0 top-[60px] bg-slate-950/60 backdrop-blur-sm z-40 transition-opacity"
+      class="lg:hidden fixed inset-0 top-[60px] bg-slate-950/60 backdrop-blur-sm z-40 transition-opacity"
     ></div>
 
     <!-- Mobile Dropdown Menu -->
@@ -263,7 +266,7 @@ onUnmounted(() => {
     >
       <div
         v-if="isMenuOpen"
-        class="md:hidden relative z-50 mt-2 mx-4 p-4 rounded-2xl bg-slate-900/95 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col gap-1 max-h-[calc(100vh-80px)] overflow-y-auto"
+        class="lg:hidden relative z-50 mt-2 mx-4 p-4 rounded-2xl bg-slate-900/95 border border-white/10 backdrop-blur-xl shadow-2xl flex flex-col gap-1 max-h-[calc(100vh-80px)] overflow-y-auto"
       >
         <a
           v-for="item in navItems"

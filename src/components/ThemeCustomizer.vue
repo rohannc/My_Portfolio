@@ -28,7 +28,7 @@ function toggleTheme() {
   <button
     id="theme-toggle"
     type="button"
-    class="fixed bottom-4 left-4 z-50 flex size-11 items-center justify-center rounded-full border border-white/10 bg-slate-800 text-white shadow-xl transition-colors hover:bg-slate-700 sm:bottom-6 sm:left-6 sm:size-12"
+    class="flex size-11 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-slate-900/50 text-white transition-colors hover:bg-slate-800 max-lg:before:hidden max-lg:after:hidden lg:fixed lg:bottom-6 lg:left-6 lg:z-50 lg:size-12 lg:rounded-full lg:bg-slate-800 lg:shadow-xl lg:hover:bg-slate-700"
     :aria-label="toggleLabel"
     :data-tooltip="toggleLabel"
     data-tooltip-pos="right"
