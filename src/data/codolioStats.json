@@ -1,20 +1,20 @@
 {
-  "totalSolved": 1820,
-  "globalRank": 2127,
+  "totalSolved": 1822,
+  "globalRank": 2112,
   "contestsAttended": 28,
-  "activeDays": 759,
+  "activeDays": 761,
   "maxStreak": 287,
-  "currentStreak": 0,
+  "currentStreak": 9,
   "platforms": [
     {
       "name": "leetcode",
       "userName": "rohanch0108003",
       "profileUrl": null,
       "verified": true,
-      "totalSolved": 928,
+      "totalSolved": 930,
       "easy": 299,
-      "medium": 472,
-      "hard": 157,
+      "medium": 473,
+      "hard": 158,
       "currentRating": 1498,
       "peakRating": 1498,
       "rank": null,
@@ -98,15 +98,15 @@
       "topics": [
         {
           "name": "Arrays",
-          "count": 576
+          "count": 578
         },
         {
           "name": "String",
-          "count": 233
+          "count": 234
         },
         {
           "name": "HashMap and Set",
-          "count": 202
+          "count": 204
         },
         {
           "name": "Math",
@@ -134,7 +134,7 @@
         },
         {
           "name": "Simulation",
-          "count": 73
+          "count": 74
         },
         {
           "name": "Two Pointers",
@@ -403,5 +403,5 @@
       "topics": []
     }
   ],
-  "publishedOn": "2026-12-10"
+  "publishedOn": "2026-12-11"
 }
