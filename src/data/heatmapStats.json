@@ -2,12 +2,6 @@
   "maxTotal": 32,
   "days": [
     {
-      "date": "2025-12-12",
-      "github": 0,
-      "codolio": 5,
-      "total": 5
-    },
-    {
       "date": "2025-12-13",
       "github": 0,
       "codolio": 4,
@@ -2187,6 +2181,12 @@
     },
     {
       "date": "2026-12-11",
+      "github": 0,
+      "codolio": 0,
+      "total": 0
+    },
+    {
+      "date": "2026-12-12",
       "github": 0,
       "codolio": 0,
       "total": 0
