@@ -1,19 +1,19 @@
 {
-  "totalSolved": 1822,
+  "totalSolved": 1824,
   "globalRank": 2118,
   "contestsAttended": 28,
-  "activeDays": 761,
+  "activeDays": 764,
   "maxStreak": 287,
-  "currentStreak": 0,
+  "currentStreak": 12,
   "platforms": [
     {
       "name": "leetcode",
       "userName": "rohanch0108003",
       "profileUrl": null,
       "verified": true,
-      "totalSolved": 930,
-      "easy": 299,
-      "medium": 473,
+      "totalSolved": 932,
+      "easy": 300,
+      "medium": 474,
       "hard": 158,
       "currentRating": 1498,
       "peakRating": 1498,
@@ -102,7 +102,7 @@
         },
         {
           "name": "String",
-          "count": 234
+          "count": 236
         },
         {
           "name": "HashMap and Set",
@@ -138,7 +138,7 @@
         },
         {
           "name": "Two Pointers",
-          "count": 72
+          "count": 73
         },
         {
           "name": "Bit Manipulation",
@@ -403,5 +403,5 @@
       "topics": []
     }
   ],
-  "publishedOn": "2026-12-12"
+  "publishedOn": "2026-12-13"
 }
