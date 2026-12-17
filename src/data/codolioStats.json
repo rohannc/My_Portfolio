@@ -1,20 +1,20 @@
 {
-  "totalSolved": 1824,
-  "globalRank": 2130,
+  "totalSolved": 1829,
+  "globalRank": 2062,
   "contestsAttended": 28,
-  "activeDays": 764,
+  "activeDays": 767,
   "maxStreak": 287,
-  "currentStreak": 0,
+  "currentStreak": 15,
   "platforms": [
     {
       "name": "leetcode",
       "userName": "rohanch0108003",
       "profileUrl": null,
       "verified": true,
-      "totalSolved": 932,
+      "totalSolved": 934,
       "easy": 300,
-      "medium": 474,
-      "hard": 158,
+      "medium": 475,
+      "hard": 159,
       "currentRating": 1498,
       "peakRating": 1498,
       "rank": null,
@@ -98,7 +98,7 @@
       "topics": [
         {
           "name": "Arrays",
-          "count": 578
+          "count": 580
         },
         {
           "name": "String",
@@ -118,7 +118,7 @@
         },
         {
           "name": "Dynamic Programming",
-          "count": 135
+          "count": 136
         },
         {
           "name": "Greedy Algorithms",
@@ -126,7 +126,7 @@
         },
         {
           "name": "Matrix",
-          "count": 91
+          "count": 93
         },
         {
           "name": "Binary Search",
@@ -169,10 +169,10 @@
       "userName": "rohannju",
       "profileUrl": null,
       "verified": true,
-      "totalSolved": 723,
+      "totalSolved": 726,
       "easy": 153,
-      "medium": 460,
-      "hard": 97,
+      "medium": 462,
+      "hard": 98,
       "currentRating": null,
       "peakRating": null,
       "rank": null,
@@ -183,7 +183,7 @@
       "topics": [
         {
           "name": "Algorithms",
-          "count": 319
+          "count": 321
         },
         {
           "name": "Arrays",
@@ -206,6 +206,10 @@
           "count": 46
         },
         {
+          "name": "Graphs",
+          "count": 44
+        },
+        {
           "name": "HashMap and Set",
           "count": 44
         },
@@ -216,10 +220,6 @@
         {
           "name": "Sorting",
           "count": 43
-        },
-        {
-          "name": "Graphs",
-          "count": 41
         },
         {
           "name": "Matrix",
@@ -403,5 +403,5 @@
       "topics": []
     }
   ],
-  "publishedOn": "2026-12-16"
+  "publishedOn": "2026-12-17"
 }
