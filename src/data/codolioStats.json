@@ -1,10 +1,10 @@
 {
   "totalSolved": 1829,
-  "globalRank": 2062,
+  "globalRank": 2068,
   "contestsAttended": 28,
   "activeDays": 767,
   "maxStreak": 287,
-  "currentStreak": 15,
+  "currentStreak": 0,
   "platforms": [
     {
       "name": "leetcode",
@@ -403,5 +403,5 @@
       "topics": []
     }
   ],
-  "publishedOn": "2026-12-17"
+  "publishedOn": "2026-12-18"
 }
