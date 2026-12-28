@@ -1,20 +1,20 @@
 {
-  "totalSolved": 1829,
-  "globalRank": 2109,
+  "totalSolved": 1852,
+  "globalRank": 2085,
   "contestsAttended": 28,
-  "activeDays": 767,
+  "activeDays": 774,
   "maxStreak": 287,
-  "currentStreak": 0,
+  "currentStreak": 1,
   "platforms": [
     {
       "name": "leetcode",
       "userName": "rohanch0108003",
       "profileUrl": null,
       "verified": true,
-      "totalSolved": 934,
-      "easy": 300,
-      "medium": 475,
-      "hard": 159,
+      "totalSolved": 946,
+      "easy": 304,
+      "medium": 480,
+      "hard": 162,
       "currentRating": 1498,
       "peakRating": 1498,
       "rank": null,
@@ -98,31 +98,31 @@
       "topics": [
         {
           "name": "Arrays",
-          "count": 580
+          "count": 586
         },
         {
           "name": "String",
-          "count": 236
+          "count": 241
         },
         {
           "name": "HashMap and Set",
-          "count": 204
+          "count": 207
         },
         {
           "name": "Math",
-          "count": 190
+          "count": 193
         },
         {
           "name": "Sorting",
-          "count": 138
+          "count": 140
         },
         {
           "name": "Dynamic Programming",
-          "count": 136
+          "count": 139
         },
         {
           "name": "Greedy Algorithms",
-          "count": 115
+          "count": 116
         },
         {
           "name": "Matrix",
@@ -134,15 +134,15 @@
         },
         {
           "name": "Simulation",
-          "count": 74
+          "count": 76
         },
         {
           "name": "Two Pointers",
-          "count": 73
+          "count": 74
         },
         {
           "name": "Bit Manipulation",
-          "count": 65
+          "count": 66
         }
       ]
     },
@@ -169,9 +169,9 @@
       "userName": "rohannju",
       "profileUrl": null,
       "verified": true,
-      "totalSolved": 726,
-      "easy": 153,
-      "medium": 462,
+      "totalSolved": 737,
+      "easy": 157,
+      "medium": 469,
       "hard": 98,
       "currentRating": null,
       "peakRating": null,
@@ -183,7 +183,7 @@
       "topics": [
         {
           "name": "Algorithms",
-          "count": 321
+          "count": 323
         },
         {
           "name": "Arrays",
@@ -191,15 +191,15 @@
         },
         {
           "name": "Dynamic Programming",
-          "count": 110
+          "count": 111
         },
         {
           "name": "Strings",
-          "count": 78
+          "count": 79
         },
         {
           "name": "Trees",
-          "count": 48
+          "count": 49
         },
         {
           "name": "Mathematical",
@@ -207,7 +207,7 @@
         },
         {
           "name": "Graphs",
-          "count": 44
+          "count": 45
         },
         {
           "name": "HashMap and Set",
@@ -403,5 +403,5 @@
       "topics": []
     }
   ],
-  "publishedOn": "2026-12-27"
+  "publishedOn": "2026-12-28"
 }
