@@ -1,20 +1,20 @@
 {
-  "totalSolved": 1852,
-  "globalRank": 2113,
+  "totalSolved": 1858,
+  "globalRank": 2109,
   "contestsAttended": 28,
-  "activeDays": 774,
+  "activeDays": 777,
   "maxStreak": 287,
-  "currentStreak": 0,
+  "currentStreak": 4,
   "platforms": [
     {
       "name": "leetcode",
       "userName": "rohanch0108003",
       "profileUrl": null,
       "verified": true,
-      "totalSolved": 946,
-      "easy": 304,
+      "totalSolved": 949,
+      "easy": 306,
       "medium": 480,
-      "hard": 162,
+      "hard": 163,
       "currentRating": 1498,
       "peakRating": 1498,
       "rank": null,
@@ -98,27 +98,27 @@
       "topics": [
         {
           "name": "Arrays",
-          "count": 586
+          "count": 588
         },
         {
           "name": "String",
-          "count": 241
+          "count": 242
         },
         {
           "name": "HashMap and Set",
-          "count": 207
+          "count": 208
         },
         {
           "name": "Math",
           "count": 193
         },
         {
-          "name": "Sorting",
+          "name": "Dynamic Programming",
           "count": 140
         },
         {
-          "name": "Dynamic Programming",
-          "count": 139
+          "name": "Sorting",
+          "count": 140
         },
         {
           "name": "Greedy Algorithms",
@@ -142,7 +142,7 @@
         },
         {
           "name": "Bit Manipulation",
-          "count": 66
+          "count": 67
         }
       ]
     },
@@ -169,9 +169,9 @@
       "userName": "rohannju",
       "profileUrl": null,
       "verified": true,
-      "totalSolved": 737,
-      "easy": 157,
-      "medium": 469,
+      "totalSolved": 740,
+      "easy": 158,
+      "medium": 471,
       "hard": 98,
       "currentRating": null,
       "peakRating": null,
@@ -215,7 +215,7 @@
         },
         {
           "name": "Queue and Stacks",
-          "count": 43
+          "count": 44
         },
         {
           "name": "Sorting",
@@ -403,5 +403,5 @@
       "topics": []
     }
   ],
-  "publishedOn": "2026-12-30"
+  "publishedOn": "2026-12-31"
 }
